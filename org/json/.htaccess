@@ -1,0 +1,10 @@
+# 溜まった回答（*.json）を URL から直接読めないようにする
+<IfModule mod_authz_core.c>
+  # Apache 2.4
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  # Apache 2.2
+  Order deny,allow
+  Deny from all
+</IfModule>

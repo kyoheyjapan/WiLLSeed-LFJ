@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LFスタイルマップ</title>
+<meta name="claude:search" content="20の場面に二択で答えて、場づくりでの自分の自然な選び方を眺め、これから増やしたい関わり方を考えるセルフチェック。4つの切り口と16タイプを手がかりに、今の現在地から憧れへのルートを地図に描き、PDFで保存できる。診断ではなく、変化を考えるための地図。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Inter:wght@600&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+/* VOICE everyday self-discovery for HR people and in-house trainers: warm, confident, never a fortune-telling app
+   IDEA a travel atlas of facilitation: 16 regions, each with a tool-icon and a crest; the intro reads like a small website (hero, route of 3 stops, type gallery, closing call) and a 3-card "before you answer" walk; your 素 is where you stand, your 憧れ is where you set out for
+   PICTURE the 16-crest map with the dashed route; on every later screen a deep-green band carries the moment (scene, type medal, route)
+   COLOUR deep forest-green field #0E4D3F (LFJ series), white ground; green toward the company site #169E78 (#0F7D61 for text and buttons) for 素; orange from the LFJ logo #E8833F (#C45D21 for text) for 憧れ
+   TYPE Zen Maru Gothic 700/900 for titles, names and numbers; BIZ UDPGothic for reading
+   LAYOUT each screen = green band (the moment) + white sheet (the work); laptop 720px sheet, phone stacked */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#0F1A17);--ink:light-dark(#13221E,#E7EFEB);--sub:light-dark(#53625D,#A4B5AF);--line:light-dark(#DCE5E1,#2A3A35);
+--field:light-dark(#0E4D3F,#0A372D);--onf:#FFFFFF;--onf2:light-dark(#BFDCD2,#9CC5B8);
+--green:light-dark(#0F7D61,#6FD0B1);--g2:#169E78;--tint:light-dark(#E8F5F0,#16302A);--orange:light-dark(#C45D21,#F29A5C);--or2:#E8833F;--peach:#F5A26A;--otint:light-dark(#FDEEE5,#3A2419);
+--disp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Meiryo UI",sans-serif;--body:"BIZ UDPGothic","Hiragino Sans","Meiryo UI","Yu Gothic",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--body);overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.3;text-wrap:balance;letter-spacing:.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px,env(safe-area-inset-left,0px))}
+.sheet{max-width:720px;margin:0 auto;display:grid;gap:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border:0;border-radius:999px;background:var(--green);color:#fff;font:700 17px/1.3 var(--disp)}
+.btn:hover{filter:brightness(1.08)}
+.btn.or{background:var(--orange)}
+.btn.line{background:transparent;color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
+.btn.onf{background:#fff;color:var(--field)}
+.btn:disabled{opacity:.35;cursor:default;filter:none}
+.note{font-size:14px;color:var(--sub)}
+.fband{background:var(--field);color:var(--onf);--ring:var(--field)}
+.fband .note{color:var(--onf2)}
+.sh{font-size:24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pop{opacity:1!important;transform:none!important}.route path{opacity:.9!important}}
+/* icons, crests, medals */
+.ico path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.crest path,.crest rect{fill:currentColor}
+.medal{--m:120px;position:relative;display:grid;place-items:center;width:var(--m);height:var(--m);border-radius:30%;flex:none}
+.medal>.ico{width:60%;height:60%}
+.medal .seal{position:absolute;right:-7%;bottom:-7%;width:36%;height:36%;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 3px var(--ring,var(--bg))}
+.medal .seal .crest{width:60%;height:60%}
+.medal.h{background:#fff;color:#0F7D61}.medal.h .seal{background:#169E78;color:#fff}
+.medal.w{background:#E8833F;color:#fff}.medal.w .seal{background:#fff;color:#C45D21}
+.medal.t{background:var(--tint);color:var(--green)}.medal.t .seal{background:var(--green);color:var(--bg)}
+.medal.q{border:3px dashed #F5A26A;color:#F5A26A;font:900 calc(var(--m) * .38)/1 var(--disp)}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(5vw,16px);background:var(--field);color:var(--onf)}
+.logo{display:flex;align-items:center;gap:14px;border:0;background:none;padding:0;color:#fff}
+.logo svg{height:30px;width:auto;display:block}
+.logo span{font:700 13px/1 var(--disp);color:var(--onf2);letter-spacing:.06em;white-space:nowrap;padding-left:14px;border-left:1px solid color-mix(in srgb,#fff 30%,transparent)}
+@media(max-width:640px){.logo span{display:none}}
+@media(min-width:900px){.logo svg{height:36px}}
+@media(max-width:400px){.logo svg{height:24px}.nav{gap:6px}.nav button{padding:6px 10px}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nav{display:flex;gap:8px}
+.nav button{white-space:nowrap;min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid color-mix(in srgb,#fff 40%,transparent);background:transparent;color:#fff;font-size:13px;font-weight:700}
+.nav button:hover{background:color-mix(in srgb,#fff 12%,transparent)}
+</style>
+<header class="top">
+  <div class="logo"><svg id="logo-c" viewBox="0 30 1960 250" role="img" aria-label="Learning Facilitation Journey"></svg><span>LFスタイルマップ</span></div>
+  <nav class="nav" id="nav" hidden aria-label="画面の移動"><button id="nav-back">1つ前へ</button><button id="nav-home">最初へ</button></nav>
+</header>
+
+<!-- ============ INTRO ============ -->
+<style>
+.hero{background:var(--field);color:var(--onf)}
+.hero-in{max-width:1180px;margin:0 auto;display:grid;gap:32px;align-items:center}
+.hero h1{display:grid;gap:18px;font-weight:900;justify-items:start}
+.hero h1 svg{width:clamp(280px,40vw,500px);height:auto;display:block}
+.hero h1 .ja{font:700 clamp(18px,2.2vw,24px)/1.4 var(--disp);color:#9FD9C6;letter-spacing:.06em}
+.hero .q{font:900 clamp(22px,3vw,30px)/1.4 var(--disp);margin-top:clamp(24px,3vw,36px);text-wrap:balance}
+.hero .lead{font-size:18px;line-height:1.8;color:var(--onf2);margin-top:28px;max-width:26em}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
+.hero .cta span{font-size:14px;color:var(--onf2)}
+.atlas{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.atlas .grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.atlas .t{border-radius:14px;background:color-mix(in srgb,#fff 8%,transparent);display:grid;place-items:center}
+.atlas .t svg{width:58%;height:58%}
+.atlas .t path,.atlas .t rect{fill:color-mix(in srgb,#fff 70%,transparent)}
+.atlas .t.h{background:#fff}.atlas .t.h path,.atlas .t.h rect{fill:#169E78}
+.atlas .t.w{background:#E8833F}.atlas .t.w path,.atlas .t.w rect{fill:#fff}
+.atlas>svg.route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.route path{fill:none;stroke:#fff;stroke-width:4;stroke-dasharray:.1 3;stroke-linecap:round;opacity:0;animation:fade .8s .6s ease forwards}
+@keyframes fade{to{opacity:.9}}
+@media(min-width:900px){.hero-in{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px}}
+.lfabout{background:var(--tint)}
+.lfin{max-width:1080px;margin:0 auto;display:grid;gap:18px 56px;align-items:center}
+@media(min-width:860px){.lfin{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.lfin h2{font-size:clamp(26px,4vw,36px);margin-top:6px}
+.lfin p{color:var(--sub)}
+.lfin .btn{margin-top:18px}
+.intro{padding-top:clamp(40px,6vw,72px);display:grid;gap:clamp(56px,8vw,96px);max-width:1080px;margin:0 auto}
+.sec{display:grid;gap:22px}
+.sec>h2{font-size:clamp(26px,4vw,34px)}
+.lede{color:var(--sub);max-width:38em;margin-top:-10px}
+.journey{list-style:none;margin:0;padding:0;display:grid;gap:30px}
+.journey li{position:relative;display:grid;gap:6px;padding-left:72px;min-height:56px;align-content:start}
+.journey .st{position:absolute;left:0;top:0;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--green)}
+.journey .st .ico{width:58%;height:58%}
+.journey li:last-child .st{background:var(--otint);color:var(--orange)}
+.journey li:not(:last-child)::after{content:"";position:absolute;left:26px;top:64px;bottom:-26px;border-left:3px dotted var(--line)}
+.journey b{font:700 20px/1.4 var(--disp)}
+.journey p{font-size:15px;color:var(--sub)}
+@media(min-width:760px){.journey{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.journey li{padding-left:0;padding-top:76px}.journey li:not(:last-child)::after{left:70px;right:-14px;top:27px;bottom:auto;border-left:0;border-top:3px dotted var(--line)}}
+.flow{margin-inline:calc(50% - 50vw);display:grid;gap:18px;overflow:hidden;padding:8px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.belt{display:flex;gap:16px;width:max-content}
+.belt.l{animation:flowL 70s linear 1.8s infinite}
+.belt.r{transform:translateX(-50%);animation:flowR 70s linear 1.8s infinite}
+@keyframes flowL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes flowR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.flow:hover .belt{animation-play-state:paused}
+.tile{flex:none;width:128px;display:grid;justify-items:center;gap:10px;text-align:center}
+.tile.in{animation:rise .55s both;animation-delay:calc(var(--i) * 60ms + .2s)}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.9)}}
+.tile .medal{--m:84px;transition:transform .25s}
+.tile:hover .medal{transform:translateY(-4px) rotate(-5deg)}
+.tile.w .medal{background:var(--otint);color:var(--orange)}
+.tile span{font:700 14px/1.3 var(--disp);white-space:nowrap}
+@media(max-width:600px){.tile{width:100px}.tile .medal{--m:68px}.tile span{font-size:12px}}
+.cta2{max-width:1080px;margin:0 auto;display:grid;gap:28px;align-items:center}
+@media(min-width:860px){.cta2{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px}}
+.cta2 h2{font:900 clamp(30px,5vw,44px)/1.25 var(--disp)}
+.cta2 .lead{color:var(--onf2);margin-top:12px}
+.cta2 .act{display:grid;gap:14px;justify-items:start}
+.again summary{cursor:pointer;font-size:14px;color:var(--onf2);text-decoration:underline}
+.codein{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.codein input{font:700 17px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase;padding:12px 14px;border-radius:12px;border:2px solid color-mix(in srgb,#fff 30%,transparent);background:color-mix(in srgb,#fff 8%,transparent);color:#fff;width:12em}
+.codein input::placeholder{color:color-mix(in srgb,#fff 45%,transparent)}
+.err{font-size:14px;color:#F5A26A}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px color-mix(in srgb,#fff 50%,transparent)}
+/* ready (答える前に) */
+.ready{min-height:calc(100svh - 62px);display:grid;align-content:center}
+.ready .sheet{gap:28px}
+.rdots{display:flex;gap:8px}
+.rdots i{width:28px;height:6px;border-radius:3px;background:color-mix(in srgb,#fff 25%,transparent);transition:background .3s,width .3s}
+.rdots i.on{background:#fff}.rdots i.now{background:#E8833F;width:44px}
+.rcard{display:grid;gap:18px}
+.rcard.in{animation:slidein .45s cubic-bezier(.2,.7,.3,1) both}
+@keyframes slidein{from{opacity:0;transform:translateX(36px)}}
+.rcard .medal{--m:96px}
+.rcard .k{font:700 15px/1.4 var(--disp);color:#9FD9C6}
+.rcard h2{font:900 clamp(34px,7vw,52px)/1.2 var(--disp)}
+.rcard p{font-size:18px;color:var(--onf2);max-width:30em}
+.rcard .later{justify-self:start;padding:8px 18px;border-radius:999px;background:#E8833F;color:#fff;font:700 17px/1.3 var(--disp);animation:pulse 1.8s .6s ease-in-out 2}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.rbtns{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.skip{border:0;background:none;color:var(--onf2);font-size:14px;text-decoration:underline;min-height:44px;padding:0}
+.skip.now{margin-top:6px}
+</style>
+<main id="s-intro">
+  <section class="hero band">
+    <div class="hero-in">
+      <div>
+        <h1><span class="vh">Learning Facilitation Journey</span><svg id="logo-a" viewBox="0 0 1000 480" aria-hidden="true"></svg><span class="ja">学びが生まれる場のデザイン</span></h1>
+        <p class="lead">研修、会議、ワークショップ。20の場面で自分の自然な選び方を眺めて、これからどんな関わり方を増やしたいかを考えます。</p>
+        <div class="cta"><button class="btn onf" id="go">いつもの自分で、20の場面に答える</button><span>登録不要</span></div>
+      </div>
+      <div class="atlas" id="atlas" aria-hidden="true"></div>
+    </div>
+  </section>
+  <section class="band lfabout">
+    <div class="lfin">
+      <div><p class="kicker">Learning Facilitationとは</p><h2>学びが生まれる場を、<br>つくるということ</h2></div>
+      <div><p>学びが生まれる場づくりは、コンテンツとLearning Facilitationのかけ算。Learning Facilitationとは、場を「進める」のではなく、学びが「生まれる」状態を支えることです。</p>
+      <button class="btn line" id="go-about">3つの問いでたどる</button></div>
+    </div>
+  </section>
+  <section class="band" style="padding-top:0">
+    <div class="intro">
+      <div class="sec">
+        <h2>4つの地点をめぐる旅</h2>
+        <p class="lede">タイプを当てるための診断ではありません。今の自分から出発して、これからの変化を考えるための地図です。</p>
+        <ol class="journey">
+          <li><span class="st"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43 V27"/><path d="M24 27 L11 12"/><path d="M24 27 L37 12"/><path d="M11 19 V12 H18"/><path d="M37 19 V12 H30"/></svg></span><b>自分の選び方に気づく</b><p>20の場面で、自然に目が向くことや、先にやりたくなることを二択で選びます。</p></li>
+          <li><span class="st"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43 C24 43 10 29 10 19 A14 14 0 0 1 38 19 C38 29 24 43 24 43 Z"/><path d="M19 19 A5 5 0 1 1 29 19 A5 5 0 1 1 19 19 Z"/></svg></span><b>今の自分を眺める</b><p>どちらをよく選んだかと16タイプを手がかりに、今の自分を眺めます。しっくりこなければ、自分で調整できます。</p></li>
+          <li><span class="st"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6 V43"/><path d="M14 8 H37 L31.5 15 L37 22 H14"/><path d="M9 43 H19"/></svg></span><b>これからの変化を考える</b><p>今の自分から、これから育てたい関わり方を4本のスライダーで描きます。</p></li>
+          <li><span class="st"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20 A6 6 0 1 1 20 20 A6 6 0 1 1 8 20 Z"/><path d="M28 20 A6 6 0 1 1 40 20 A6 6 0 1 1 28 20 Z"/><path d="M4 40 C4 32 9 29 14 29 C19 29 22 32 23 36"/><path d="M25 36 C26 32 29 29 34 29 C39 29 44 32 44 40"/></svg></span><b>違う人に興味を持つ</b><p>違う選び方をする人には何が見えているのか。人との対話につなげます。</p></li>
+        </ol>
+      </div>
+      <div class="sec">
+        <h2>旅の途中で出会う、16のタイプ</h2>
+        <p class="lede">4つの切り口で、どちら側を選ぶか。その組み合わせで、16のタイプに分かれます。</p>
+        <div class="flow" id="flow" aria-label="16のタイプ"></div>
+      </div>
+    </div>
+  </section>
+  <section class="fband band">
+    <div class="cta2">
+      <div>
+        <h2>準備ができたら、最初の場面へ</h2>
+        <p class="lead">正解はありません。いつもの自分で、気楽に答えてください。16タイプは自己理解を楽しむための比喩で、能力や性格の判定ではありません。</p>
+      </div>
+      <div class="act">
+        <button class="btn onf" id="go2">はじめる（登録不要）</button>
+        <button class="btn ghost" id="open-last" hidden></button>
+        <details class="again"><summary>結果コードをお持ちの方</summary>
+          <div class="codein"><input id="code-in" maxlength="11" placeholder="7K2Q-2405" aria-label="結果コード" autocomplete="off"><button class="btn onf" id="code-go">結果を開く</button></div>
+          <p class="err" id="code-err" hidden>結果コードが読み取れませんでした。英数字を確かめてください。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ ABOUT（Learning Facilitationとは） ============ -->
+<style>
+#s-about{--l:400}
+.abprog{position:fixed;left:0;top:0;height:3px;width:0;background:var(--or2);z-index:60;pointer-events:none}
+.ab-hero{min-height:min(92vh,860px);display:grid;align-content:center;position:relative;overflow:hidden}
+.ab-hero .in{max-width:1080px;width:100%;margin:0 auto;display:grid;gap:18px}
+.ab-hero h1{font:900 clamp(32px,6vw,64px)/1.28 var(--disp)}
+.ab-hero .lead{color:var(--onf2);font-size:clamp(16px,1.6vw,19px)}
+.abidx{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+@media(min-width:860px){.abidx{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.abidx button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;padding:16px 18px;border-radius:18px;background:color-mix(in srgb,#fff 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#fff 18%,transparent);transition:background .2s}
+.abidx button:hover,.abidx button:focus-visible{background:color-mix(in srgb,#fff 16%,transparent)}
+.abidx button:focus-visible{outline:3px solid var(--peach);outline-offset:2px}
+.abidx i{font:900 26px/1 Inter,var(--disp);font-style:normal;color:var(--peach);grid-row:span 2}
+.abidx b{font:700 17px/1.35 var(--disp)}
+.abidx span{font-size:13px;color:var(--onf2)}
+.abcue{display:flex;align-items:center;gap:10px;color:var(--onf2);font-size:13px;margin-top:14px}
+.abcue::before{content:"";width:2px;height:34px;border-radius:2px;background:linear-gradient(var(--peach),transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:translateY(-6px);opacity:0}40%{opacity:1}100%{transform:translateY(10px);opacity:0}}
+.ab-orb{position:absolute;right:-8vw;top:50%;width:min(52vw,620px);aspect-ratio:1;translate:0 -50%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--g2) 40%,transparent),transparent 62%);pointer-events:none}
+
+.ch{min-height:min(88vh,820px);display:grid;align-content:center}
+.ch:nth-of-type(odd){background:var(--tint)}
+.ch .in{max-width:1080px;width:100%;margin:0 auto;display:grid;gap:clamp(20px,4vw,56px);align-items:center}
+@media(min-width:860px){.ch .in{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.ch.flip .txt{order:2}}
+.ch .txt{display:grid;gap:14px;align-content:start}
+.ch .no{display:flex;align-items:baseline;gap:12px;font:700 15px/1.3 var(--disp);color:var(--orange)}
+.ch .no i{font:900 clamp(44px,6vw,72px)/1 Inter,var(--disp);font-style:normal;color:transparent;-webkit-text-stroke:2px var(--or2)}
+.ch h2{font:900 clamp(26px,3.2vw,38px)/1.38 var(--disp)}
+.ch h2 .nb{display:inline-block}
+.ch h2 em{font-style:normal;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--peach) 55%,transparent) 62%);background-size:0% 100%;background-repeat:no-repeat;transition:background-size .9s ease .9s}
+.ch .on h2 em{background-size:100% 100%}
+.ch .txt p{font-size:clamp(15px,1.5vw,17px);color:var(--sub);line-height:1.95}
+.ch .viz{width:100%;max-width:520px;justify-self:center}
+.ch .viz svg{width:100%;height:auto;display:block;overflow:visible}
+.ch .viz .vt{font:700 15px var(--disp)}
+.ch .viz .vs{font:700 12px var(--disp)}
+/* reveal */
+.ch .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease var(--d,0s),transform .7s ease var(--d,0s)}
+.ch .on .rv{opacity:1;transform:none}
+.ch .fx{opacity:0;transition:opacity .6s ease var(--d,0s),transform .6s cubic-bezier(.3,1.5,.5,1) var(--d,0s);transform-box:fill-box;transform-origin:center}
+.ch .fx.zp{transform:scale(.3)}
+.ch .on .fx{opacity:1;transform:none}
+.ch .ln{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset 1s ease var(--d,0s)}
+.ch .on .ln{stroke-dashoffset:0}
+.ch .old{opacity:0}
+.ch .on .old{animation:old 3.4s ease var(--d,0s) forwards}
+@keyframes old{0%{opacity:0}12%{opacity:1}55%{opacity:1}80%,100%{opacity:.16}}
+.ch .walk{opacity:0}
+.ch .on .walk{animation:walk 1.6s ease-in-out .5s forwards}
+@keyframes walk{0%{opacity:1;transform:translateX(0)}90%{opacity:1}100%{opacity:1;transform:translateX(300px)}}
+.ch .on .spark{animation:spark 2.4s ease-in-out calc(var(--d,0s) + .6s) infinite}
+@keyframes spark{0%,100%{opacity:1}50%{opacity:.35}}
+
+.abend{text-align:center}
+.abend .in{max-width:760px;margin:0 auto;display:grid;gap:16px;justify-items:center}
+.abend h2{font:900 clamp(26px,4vw,42px)/1.35 var(--disp)}
+.abend p{color:var(--onf2)}
+.abend .bts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+.ch .on .tug{animation:tug 1.3s ease-in-out .7s 2 both}
+@keyframes tug{0%{transform:translateX(-28px)}65%,100%{transform:translateX(0)}}
+.ch .fx.up{transform:translateY(26px)}.ch .on .fx.up{transform:none}
+.abend .btn.line{color:#fff;box-shadow:inset 0 0 0 2px color-mix(in srgb,#fff 70%,transparent)}
+@media (prefers-reduced-motion:reduce){.ch .rv,.ch .fx,.ch .walk{opacity:1!important;transform:none!important}.ch .old{opacity:.16!important}.ch .ln{stroke-dashoffset:0!important}.ch h2 em{background-size:100% 100%!important}.ch .walk{transform:translateX(300px)!important}}
+</style>
+<main id="s-about" hidden>
+  <div class="abprog" id="ab-prog" aria-hidden="true"></div>
+  <section class="fband band ab-hero">
+    <div class="ab-orb" aria-hidden="true"></div>
+    <div class="in">
+      <p class="kicker" style="color:#9FD9C6">Learning Facilitationとは</p>
+      <h1>学びが生まれる場を、<br>つくるということ</h1>
+      <p class="lead">このマップの背景にある考え方を、3つの問いでたどります。</p>
+      <ol class="abidx">
+        <li><button data-go="ab-1"><i>01</i><b>Learning Facilitationとは？</b><span>進めることと、生まれること</span></button></li>
+        <li><button data-go="ab-2"><i>02</i><b>なぜ今？</b><span>答えをもらう場から、その先へ</span></button></li>
+        <li><button data-go="ab-3"><i>03</i><b>このマップで何をする？</b><span>自分の関わり方を眺める</span></button></li>
+      </ol>
+      <p class="abcue">スクロールしてたどる</p>
+    </div>
+  </section>
+
+  <section class="band ch" id="ab-1">
+    <div class="in">
+      <div class="txt">
+        <p class="no rv"><i>01</i>Learning Facilitationとは？</p>
+        <h2 class="rv" style="--d:.15s"><span class="nb">場を「進める」のではなく、</span><span class="nb">学びが<em>「生まれる」</em></span><span class="nb"><em>状態を支える</em>こと</span></h2>
+        <p class="rv" style="--d:0.30s">研修や会議、ワークショップに限らず、家庭や地域の集まりも。</p><p class="rv" style="--d:0.38s">人が集まる場で起きる学びは、何を扱うか（コンテンツ）だけでは決まりません。どう関わり、学びが生まれる状態をつくるか（Learning Facilitation）も大切です。</p><p class="rv" style="--d:0.46s">前提をどう整え、どんな問いを置き、参加者どうしでどんなやりとりが生まれるか。その関わり方しだいで、一人ひとりの経験が持ち寄られ、新しい見方が生まれます。</p><p class="rv" style="--d:0.54s">話す、問いかける、道筋を示す。どれも、学びが生まれる場を支える関わり方です。</p>
+      </div>
+      <div class="viz" aria-hidden="true">
+        <svg viewBox="0 0 440 300">
+          <g class="tug">
+            <g stroke="var(--sub)" stroke-width="2.5" stroke-linecap="round" style="--l:120">
+              <line class="ln" style="--d:.3s" x1="140" y1="140" x2="62" y2="104"/>
+              <line class="ln" style="--d:.35s" x1="140" y1="140" x2="62" y2="176"/>
+              <line class="ln" style="--d:.4s" x1="140" y1="140" x2="88" y2="140"/>
+            </g>
+            <g fill="var(--line)"><circle class="fx zp" style="--d:.1s" cx="56" cy="102" r="14"/><circle class="fx zp" style="--d:.15s" cx="56" cy="178" r="14"/><circle class="fx zp" style="--d:.2s" cx="82" cy="140" r="14"/></g>
+            <circle class="fx zp" style="--d:.2s" cx="145" cy="140" r="17" fill="var(--sub)"/>
+            <path class="fx" style="--d:.5s" d="M172 140 h22 m-9 -9 l9 9 -9 9" fill="none" stroke="var(--sub)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <text class="fx vs" style="--d:.3s" x="145" y="176" text-anchor="middle" fill="var(--sub)">あなた</text>
+          <text class="fx vt" style="--d:.5s" x="105" y="262" text-anchor="middle" fill="var(--sub)">引っぱって進める</text>
+          <path class="fx" style="--d:2.4s" d="M218 128 L240 140 L218 152" fill="none" stroke="var(--or2)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g>
+            <circle class="fx zp" style="--d:2.7s" cx="340" cy="206" r="17" fill="var(--or2)"/>
+            <text class="fx vs" style="--d:2.7s" x="340" y="240" text-anchor="middle" fill="var(--orange)">あなた</text>
+            <path class="ln" style="--d:2.9s;--l:220" d="M258 146 Q340 208 422 146" fill="none" stroke="var(--or2)" stroke-width="5" stroke-linecap="round"/>
+            <g stroke="var(--g2)" stroke-width="3" stroke-linecap="round" style="--l:110">
+              <line class="ln" style="--d:3.9s" x1="292" y1="104" x2="388" y2="104"/>
+              <line class="ln" style="--d:4.0s" x1="388" y1="104" x2="340" y2="40"/>
+              <line class="ln" style="--d:4.1s" x1="340" y1="40" x2="292" y2="104"/>
+            </g>
+            <circle class="fx up" style="--d:3.3s" cx="292" cy="104" r="16" fill="#9FD9C6"/>
+            <circle class="fx up" style="--d:3.45s" cx="388" cy="104" r="16" fill="var(--g2)"/>
+            <circle class="fx up" style="--d:3.6s" cx="340" cy="40" r="16" fill="#9FD9C6"/>
+            <path class="fx zp spark" style="--d:4.4s" d="M340 70 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="var(--or2)"/>
+          </g>
+          <text class="fx vt" style="--d:4.5s" x="340" y="276" text-anchor="middle" fill="var(--green)">学びが生まれる状態を支える</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="band ch flip" id="ab-2">
+    <div class="in">
+      <div class="txt">
+        <p class="no rv"><i>02</i>なぜ今？</p>
+        <h2 class="rv" style="--d:.15s"><span class="nb">答えをもらう場から、</span><span class="nb"><em>一緒に考える場</em>へ</span></h2>
+        <p class="rv" style="--d:.3s">正解のない問いが増え、答えらしきものはAIでも出せるようになりました。人が集まる場の価値は、自分の経験を振り返り、自分なりの考えを持てるようになることに移りつつあります。話を届けること自体が悪いのではありません。聞いた話を、自分の経験に照らして考えられるかどうかです。</p>
+      </div>
+      <div class="viz" aria-hidden="true">
+        <svg viewBox="0 0 440 300">
+          <g>
+            <rect class="fx zp" style="--d:.2s" x="73" y="28" width="64" height="46" rx="10" fill="var(--sub)"/>
+            <text class="fx vt" style="--d:.2s" x="105" y="57" text-anchor="middle" fill="var(--bg)">答え</text>
+            <g stroke="var(--sub)" stroke-width="3" stroke-linecap="round" style="--l:130">
+              <line class="ln" style="--d:.6s" x1="105" y1="80" x2="52" y2="178"/>
+              <line class="ln" style="--d:.75s" x1="105" y1="80" x2="105" y2="178"/>
+              <line class="ln" style="--d:.9s" x1="105" y1="80" x2="158" y2="178"/>
+            </g>
+            <polygon class="fx" style="--d:1.3s" points="52,184 46,172 58,172" transform="rotate(28 52 180)" fill="var(--sub)"/><polygon class="fx" style="--d:1.4s" points="105,184 99,172 111,172" transform="rotate(0 105 180)" fill="var(--sub)"/><polygon class="fx" style="--d:1.5s" points="158,184 152,172 164,172" transform="rotate(-28 158 180)" fill="var(--sub)"/>
+            <g fill="var(--line)"><circle class="fx zp" style="--d:.35s" cx="50" cy="200" r="15"/><circle class="fx zp" style="--d:.4s" cx="105" cy="200" r="15"/><circle class="fx zp" style="--d:.45s" cx="160" cy="200" r="15"/></g>
+            <text class="fx vt" style="--d:.5s" x="105" y="262" text-anchor="middle" fill="var(--sub)">答えをもらう</text>
+          </g>
+          <path class="fx" style="--d:1.9s" d="M204 128 L232 142 L204 156" fill="none" stroke="var(--or2)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g>
+            <g stroke="var(--g2)" stroke-width="3.5" stroke-linecap="round" style="--l:120">
+              <line class="ln" style="--d:2.7s" x1="282" y1="78" x2="388" y2="78"/>
+              <line class="ln" style="--d:2.85s" x1="388" y1="78" x2="335" y2="200"/>
+              <line class="ln" style="--d:3.0s" x1="335" y1="200" x2="282" y2="78"/>
+            </g>
+            <circle class="fx zp" style="--d:2.2s" cx="282" cy="78" r="17" fill="#9FD9C6"/>
+            <circle class="fx zp" style="--d:2.35s" cx="388" cy="78" r="17" fill="var(--g2)"/>
+            <circle class="fx zp" style="--d:2.5s" cx="335" cy="200" r="17" fill="#9FD9C6"/>
+            <g class="fx zp spark" style="--d:3.4s"><circle cx="335" cy="118" r="27" fill="var(--or2)"/><text class="vt" x="335" y="124" text-anchor="middle" fill="#fff" style="font-size:16px">意味</text></g>
+            <text class="fx vt" style="--d:3.6s" x="335" y="262" text-anchor="middle" fill="var(--green)">一緒に考える</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="band ch" id="ab-3">
+    <div class="in">
+      <div class="txt">
+        <p class="no rv"><i>03</i>このマップで何をする？</p>
+        <h2 class="rv" style="--d:.15s"><span class="nb">自分の関わり方の</span><span class="nb">くせを眺め、</span><span class="nb"><em>これから</em></span><span class="nb"><em>育てたい関わり方</em>を</span><span class="nb">考える</span></h2>
+        <p class="rv" style="--d:0.30s">このマップでは、場づくりのうち、Learning Facilitationに焦点を当てます。</p><p class="rv" style="--d:0.38s">「つかむ・整える・働きかける・残す」の4つの切り口から、20の場面での自分の自然な選び方を眺め、これから育てたい関わり方を考えます。</p><p class="rv" style="--d:0.46s">能力を測る診断ではありません。引き出すことも届けることも、どちらも場に必要な関わり方です。</p>
+      </div>
+      <div class="viz" aria-hidden="true">
+        <svg viewBox="0 0 440 340" id="ab-map"></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="fband band abend">
+    <div class="in">
+      <p class="kicker" style="color:#9FD9C6">LFスタイルマップ</p>
+      <h2>では、あなたの選び方を<br>眺めてみましょう。</h2>
+      <p>20の場面・登録不要</p>
+      <div class="bts"><button class="btn onf" id="ab-go">20の場面に答える</button><button class="btn line" id="ab-back">表紙にもどる</button></div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ READY ============ -->
+<main id="s-ready" hidden>
+  <section class="fband band ready">
+    <div class="sheet">
+      <div class="rdots" id="rd-dots" aria-hidden="true"></div>
+      <div class="rcard" id="rd-card" aria-live="polite"></div>
+      <div class="rbtns"><button class="btn onf" id="rd-next">次へ</button><button class="skip" id="rd-skip">説明をとばして始める</button></div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ 20 SCENES ============ -->
+<style>
+#s-quiz{display:flex;flex-direction:column;min-height:calc(100svh - 54px)}
+#s-quiz .sheet{max-width:1080px}
+#s-quiz .qband{flex:1;display:grid;align-content:center}
+.qband{padding-top:clamp(18px,3vw,32px);padding-bottom:clamp(22px,3.4vw,40px)}
+.qband .sheet{gap:18px}
+.trail{position:relative;display:grid;grid-template-columns:repeat(20,minmax(0,1fr));align-items:center;height:20px}
+.trail::before{content:"";position:absolute;left:2.5%;right:2.5%;top:50%;border-top:2px dotted color-mix(in srgb,#fff 35%,transparent)}
+.trail i{position:relative;justify-self:center;width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,#fff 25%,var(--field))}
+.trail i.on{background:#fff}
+.trail i.now{width:16px;height:16px;background:#E8833F;box-shadow:0 0 0 4px color-mix(in srgb,#E8833F 30%,transparent);animation:hop .5s ease}
+.trail i.cp{width:12px;height:12px;border-radius:3px;transform:rotate(45deg)}
+.trail i.cp.now{width:16px;height:16px;border-radius:50%;transform:none}
+@keyframes hop{0%{transform:translateY(0) scale(.6)}45%{transform:translateY(-10px) scale(1.1)}100%{transform:none}}
+.qin{animation:qin .4s cubic-bezier(.2,.7,.3,1) both}
+.qback{animation:qback .4s cubic-bezier(.2,.7,.3,1) both}
+@keyframes qin{from{opacity:0;transform:translateX(40px)}}
+@keyframes qback{from{opacity:0;transform:translateX(-40px)}}
+.opts.qin .opt:nth-child(2){animation:qin .4s .08s cubic-bezier(.2,.7,.3,1) both}
+.opts.chosen .opt[aria-pressed=false]{opacity:.5}
+.opt[aria-pressed=true]{animation:pick .3s ease}
+@keyframes pick{50%{transform:scale(1.025)}}
+.cp-ov{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:var(--field);color:#fff;text-align:center;animation:fadein .25s ease}
+@keyframes fadein{from{opacity:0}}
+.cp-in{display:grid;gap:18px;justify-items:center;max-width:520px}
+.stamps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.stamp{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:2px dashed color-mix(in srgb,#fff 30%,transparent);color:color-mix(in srgb,#fff 30%,transparent)}
+.stamp .ico{width:56%;height:56%}
+.stamp.got{border:3px solid #E8833F;color:#E8833F;background:color-mix(in srgb,#E8833F 12%,transparent);transform:rotate(-8deg)}
+.stamp.new{animation:thud .55s .15s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes thud{from{opacity:0;transform:scale(2.2) rotate(-25deg)}}
+.cp-t{font:900 clamp(28px,6vw,40px)/1.3 var(--disp)}
+.cp-s{color:var(--onf2);font-size:17px}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--onf2)}
+.qhead b{font:900 24px/1 var(--disp);color:#fff}
+.qscene{font:900 clamp(24px,3vw,46px)/1.45 var(--disp);color:#fff;text-wrap:balance;word-break:auto-phrase}
+.qtext{display:grid;gap:14px;justify-items:start}
+.qtag{display:inline-flex;align-items:center;gap:8px;font:700 clamp(17px,1.9vw,22px)/1.3 var(--disp);color:#fff;background:color-mix(in srgb,#fff 16%,transparent);padding:8px 18px 8px 14px;border-radius:999px}
+.qtag::before{content:"";width:10px;height:10px;border-radius:50%;background:#F5A26A}
+.qstage{display:grid;gap:12px;align-items:center}
+@media(min-width:640px){.qstage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}}
+@media(max-width:639px){.room{order:-1}}
+.room svg{display:block;width:100%;height:auto;max-height:min(300px,34svh)}
+@media(max-width:639px){.room svg{max-height:150px}}
+.room .pp{animation:ppin .4s var(--d) both}
+.room .bb{transform-box:fill-box;transform-origin:center bottom;animation:bbin .35s var(--d) cubic-bezier(.3,1.5,.5,1) both}
+@keyframes ppin{from{opacity:0}}
+@keyframes bbin{from{opacity:0;transform:translateY(6px) scale(.6)}}
+.qbody{padding-top:clamp(20px,3vw,36px);padding-bottom:clamp(24px,3.4vw,44px)}
+.qbody .sheet{gap:16px}
+.ask{font:700 clamp(19px,2vw,22px)/1.4 var(--disp)}
+.ask span{display:block;margin-top:2px;font:400 13px/1.6 var(--body);color:var(--sub)}
+.opts{display:grid;gap:12px}
+@media(min-width:640px){.opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+.opt{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:16px;align-items:center;text-align:left;min-height:clamp(72px,9svh,104px);padding:18px 26px;border-radius:18px;border:2px solid var(--line);background:var(--bg);font:500 clamp(17px,1.4vw,21px)/1.6 var(--body);transition:border-color .15s,background .15s,transform .15s}
+.opt::before{content:"";width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);transition:box-shadow .15s}
+.opt:hover{border-color:var(--green)}
+.opt[aria-pressed=true]{border-color:var(--green);background:var(--tint)}
+.opt[aria-pressed=true]::before{box-shadow:inset 0 0 0 8px var(--green)}
+@media(max-width:639px){.opt{min-height:0;gap:14px;padding:16px 18px;font-size:17px}}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px}
+.skip.dark{color:var(--sub)}
+.btn.sm{min-height:44px;padding:8px 22px;font-size:15px}
+</style>
+<main id="s-quiz" hidden>
+  <section class="fband band qband">
+    <div class="sheet">
+      <div class="trail" id="prog" aria-hidden="true"></div>
+      <div class="qhead"><span>場面</span><span><b id="q-no"></b> / 20</span></div>
+      <div class="qstage"><div class="qtext"><span class="qtag" id="q-tag">こんな場面で</span><p class="qscene" id="q-scene"></p></div><div class="room" id="q-room"></div></div>
+    </div>
+  </section>
+  <section class="band qbody">
+    <div class="sheet">
+      <p class="ask"><b id="q-ask">いつもの自分に近いのは？</b><span id="q-hint">いつもの自分で。選ぶと次の場面へ進みます。迷ったら、先に浮かんだ方で</span></p>
+      <div class="opts" id="q-opts"></div>
+      <div class="qnav"><button class="skip dark" id="q-prev">前の場面にもどる</button><button class="btn line sm" id="q-ok" hidden>次へ</button></div>
+    </div>
+  </section>
+</main>
+<div class="cp-ov" id="cp" hidden><div class="cp-in"><div class="stamps" id="cp-stamps"></div><p class="cp-t" id="cp-t"></p><p class="cp-s" id="cp-s"></p><button class="btn onf" id="cp-go" hidden>地図を見る</button></div></div>
+
+<!-- ============ shared: type band, scales ============ -->
+<style>
+.treveal{min-height:calc(100svh - 54px);display:grid;align-content:center;text-align:center;position:relative;overflow:hidden}
+.treveal .in{max-width:860px;margin:0 auto;display:grid;gap:clamp(14px,2.4vw,22px);justify-items:center}
+.treveal .pre{font-size:clamp(15px,1.8vw,18px);color:var(--onf2);animation:rv .7s .2s both}
+.treveal .medal{--m:clamp(150px,26vw,220px);animation:medalin .9s 1s cubic-bezier(.3,1.5,.5,1) both}
+.treveal .tname{font:900 clamp(56px,12vw,112px)/1.1 var(--disp);color:var(--peach);margin:6px 0 0;letter-spacing:.03em;animation:namein .8s 1.7s cubic-bezier(.2,.8,.3,1) both}
+.treveal .tname small{display:block;font:700 15px/1 var(--disp);color:var(--onf2);letter-spacing:.12em;margin:10px 0 0}
+.treveal .tdesc{font:700 clamp(17px,2.4vw,22px)/1.6 var(--disp);color:#fff;max-width:28em;animation:rv .7s 2.4s both}
+.treveal .chips{justify-content:center;animation:rv .7s 2.7s both}
+.treveal .more{margin-top:10px;border:0;background:none;color:#fff;font:700 15px/1.4 var(--disp);display:grid;justify-items:center;gap:6px;animation:rv .7s 3.1s both}
+.treveal .more i{width:32px;height:32px;border-radius:50%;border:2px solid color-mix(in srgb,#fff 50%,transparent);display:grid;place-items:center;font-style:normal;animation:bob 1.6s 3.6s ease-in-out infinite}
+.treveal .rays{position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:repeating-conic-gradient(color-mix(in srgb,#fff 5%,transparent) 0 6deg,transparent 6deg 18deg);animation:spin 60s linear infinite,rv 1.2s 1s both;pointer-events:none;-webkit-mask-image:radial-gradient(circle,#000 20%,transparent 65%);mask-image:radial-gradient(circle,#000 20%,transparent 65%)}
+.treveal .in>*:not(.rays){position:relative;z-index:1}
+@keyframes rv{from{opacity:0;transform:translateY(12px)}}
+@keyframes medalin{from{opacity:0;transform:scale(.3) rotate(-20deg)}}
+@keyframes namein{from{opacity:0;transform:scale(1.4);filter:blur(8px)}}
+@keyframes bob{50%{transform:translateY(5px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.treveal *{opacity:1!important;transform:none!important;filter:none!important}}
+.thead{display:grid;gap:22px;align-items:center}
+@media(min-width:640px){.thead{grid-template-columns:auto minmax(0,1fr);gap:32px}}
+.thead .medal{--m:clamp(112px,22vw,148px)}
+.kicker{font:700 15px/1.4 var(--disp);color:var(--green)}
+.kicker.o{color:var(--orange)}
+.fband .kicker{color:#9FD9C6}.fband .kicker.o{color:#F5A26A}
+.tname{font:900 clamp(36px,7vw,52px)/1.15 var(--disp);margin:4px 0 8px}
+.tname small{font:700 15px/1 var(--disp);color:var(--onf2);letter-spacing:.06em;margin-left:10px;vertical-align:.5em}
+.tdesc{font-size:17px;color:var(--onf2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:4px 12px;border-radius:999px;background:var(--bg);color:var(--sub);box-shadow:inset 0 0 0 1px var(--line)}
+.chip b{color:var(--ink)}
+.fband .chips{margin-top:14px}
+.fband .chip{background:color-mix(in srgb,#fff 10%,transparent);color:var(--onf2);box-shadow:none}
+.fband .chip b{color:#fff}
+.rows{display:grid;gap:14px}
+.row{display:grid;gap:8px;padding:18px clamp(16px,3vw,24px);border-radius:20px;box-shadow:inset 0 0 0 1px var(--line)}
+.row h3{font-size:20px}
+.ends{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.ends div{display:grid;line-height:1.35}
+.ends div:last-child{text-align:right}
+.ends b{font:700 17px/1.4 var(--disp)}
+.ends small{font-size:13px;color:var(--sub);white-space:nowrap}
+.ends .on b{color:var(--green)}
+.track{position:relative;height:40px;margin:0 14px}
+.track .rail{position:absolute;left:0;right:0;top:18px;height:4px;border-radius:2px;background:var(--line)}
+.track .stop{position:absolute;top:13px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--line)}
+.track .seg{position:absolute;top:16px;height:8px;border-radius:4px;background:color-mix(in srgb,var(--or2) 60%,transparent)}
+.pin{position:absolute;top:6px;width:28px;height:28px;margin-left:-14px;border-radius:50%;border:4px solid var(--bg);transition:left .25s}
+.pin.g{background:var(--g2)}.pin.o{background:var(--or2)}
+.pin.sm{top:10px;width:20px;height:20px;margin-left:-10px;border-width:3px}
+.pin.m{top:10px;width:20px;height:20px;margin-left:-10px;border:3px solid var(--sub);background:var(--bg)}
+.track input{position:absolute;inset:0 -14px;width:calc(100% + 28px);height:40px;margin:0;background:transparent;-webkit-appearance:none;appearance:none}
+.track input::-webkit-slider-runnable-track{height:40px;background:transparent}
+.track input::-moz-range-track{height:40px;background:transparent}
+.track input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:3px;border-radius:50%;background:var(--or2);border:4px solid var(--bg);box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:grab}
+.track input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--or2);border:4px solid var(--bg);box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:grab}
+.track input:focus-visible{outline:none}
+.track input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--ink);outline-offset:2px}
+details.look summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--green);list-style:none;display:inline-flex;gap:6px;align-items:center;min-height:36px}
+details.look summary::-webkit-details-marker{display:none}
+details.look summary::before{content:"＋";font-family:var(--disp)}
+details.look[open] summary::before{content:"－"}
+.scenes{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.scenes li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--tint);font-size:14px}
+.scenes li span{color:var(--sub)}
+.scenes li.minor span{color:var(--ink);font-weight:700}
+.scenes li b{font-size:13px;padding:3px 12px;border-radius:999px;white-space:nowrap}
+.scenes .sa{background:var(--bg);color:var(--green)}.scenes .sb{background:var(--green);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--sub);align-items:center}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}
+</style>
+
+<!-- ============ MY STYLE（STEP 2 現在地を捉える） ============ -->
+<style>
+.check{display:grid;gap:14px;padding:22px;border-radius:24px;background:var(--tint)}
+.check h3{font-size:22px}
+.check .btns{display:flex;flex-wrap:wrap;gap:10px}
+.check .btns .btn{flex:1 1 240px}
+.adj{display:grid;gap:14px;padding:22px;border-radius:24px;box-shadow:inset 0 0 0 2px var(--green)}
+.adj h3{font-size:22px;text-wrap:pretty}
+.arow{display:grid;gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.arow b{font:700 18px/1.4 var(--disp)}
+.arow .note b{font:inherit;color:var(--ink)}
+.seg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.seg2 button{min-height:48px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font:700 16px/1.3 var(--disp)}
+.seg2 button[aria-pressed=true]{border-color:var(--green);background:var(--green);color:#fff}
+.seg2 button small{display:block;font:400 12px/1.3 var(--body);opacity:.8}
+.aresult{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:16px;border-radius:18px;background:var(--tint)}
+.aresult .medal{--m:72px}
+.aresult b{font:900 24px/1.3 var(--disp);color:var(--green)}
+.gap{padding:14px 16px;border-radius:14px;background:var(--otint);font-size:15px}
+.mtag{display:inline-block;font:700 12px/1 var(--body);padding:5px 10px;border-radius:999px;background:color-mix(in srgb,#fff 16%,transparent);color:#fff;margin-left:8px;vertical-align:4px}
+</style>
+<main id="s-style" hidden>
+  <section class="fband band treveal">
+    <div class="in" id="b-type"></div>
+  </section>
+  <section class="band">
+    <div class="sheet">
+      <div><h2 class="sh">4つの切り口で、どちらをよく選んだか</h2><p class="note" style="margin-top:6px">各切り口の5つの場面で、どちらを何回選んだかを表しています。80%なら、5場面中4回その側を選んだという意味です。能力や成熟度ではなく、真ん中が良い、端が良いということもありません。見てほしいのは、<b>どんな場面では逆側を選んでいたのか</b>です。</p></div>
+      <div class="rows" id="b-rows"></div>
+      <div class="check" id="b-check">
+        <h3>この結果は、今の自分に近いと感じますか？</h3>
+        <p class="note">20の場面は、自分の選び方を見てみるためのものです。結果がしっくりこなければ、現在地は自分で調整して構いません。</p>
+        <div class="btns"><button class="btn" id="b-ok">今の自分に近い。このままで進む</button><button class="btn line" id="b-adjust">少し違う。自分で調整する</button></div>
+      </div>
+      <div class="adj" id="b-adj" hidden>
+        <h3>自分にしっくりくる現在地を選ぶ</h3>
+        <p class="note">20の場面の答えはそのまま残ります。普段の自分はどちら寄りかを、切り口ごとに選んでください。違いは誤りではなく、自分を知る手がかりです。</p>
+        <div id="b-arows"></div>
+        <div class="aresult" id="b-ares"></div>
+        <p class="gap" id="b-gap" hidden></p>
+        <div class="check" style="background:none;padding:0"><div class="btns"><button class="btn" id="b-adj-go">この現在地で進む</button><button class="btn line" id="b-adj-reset">20の場面の結果に戻す</button></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ MY ASPIRATION ============ -->
+<style>
+.wduo{display:flex;align-items:center;gap:12px}
+.wduo .medal{--m:clamp(84px,16vw,112px)}
+.wduo svg.arrow{width:44px;height:20px}
+.arrow path{fill:none;stroke:#E8833F;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 8}
+.wlead{color:var(--onf2);margin-top:8px}
+.wishnote{padding:16px 18px;border-radius:16px;background:var(--otint);font-size:15px}
+.say{display:flex;gap:10px;align-items:baseline;font:700 17px/1.5 var(--disp);color:var(--orange);min-height:1.5em}
+.say i{flex:none;font:700 12px/1 var(--body);font-style:normal;padding:4px 9px;border-radius:999px;background:var(--otint);color:var(--orange)}
+.say.none{color:var(--sub);font:400 15px/1.5 var(--body)}
+.focus{display:grid;gap:12px;padding:20px;border-radius:20px;background:var(--otint)}
+.focus h3{font-size:20px}
+.focus label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--bg);cursor:pointer;font:700 16px/1.5 var(--disp)}
+.focus label small{display:block;font:400 13px/1.4 var(--body);color:var(--sub)}
+.focus input{width:20px;height:20px;accent-color:var(--orange);margin:0}
+.focus.need{box-shadow:inset 0 0 0 2px var(--orange)}
+</style>
+<main id="s-wish" hidden>
+  <section class="fband band">
+    <div class="sheet thead">
+      <div class="wduo" id="w-duo"></div>
+      <div><p class="kicker o">STEP 3　これからの変化を考える</p><h2 style="font-size:clamp(28px,5vw,40px)">今の自分から、これから育てたい関わり方を描く</h2><p class="wlead">ここは測定ではありません。緑の点は現在地、オレンジの点は、あなたが「こうしたい」と決める変化の方向です。</p></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="sheet">
+      <p>緑の点を見ながら、これから育てたい関わり方へオレンジの点を動かしてください。今の位置のままでも構いません。動かすと、その方向が言葉になります。</p>
+      <p class="wishnote">別のタイプを目指す必要はありません。今の位置のままでも、反対側まで動かさなくても構いません。タイプの名前が変わらない小さな動きも、これからの関わり方を考える手がかりです。タイプは確定したあとに発表します。</p>
+      <div class="legend"><span><i style="background:var(--green)"></i>今の自分（現在地）</span><span><i style="background:var(--or2)"></i>憧れ（あなたが決める方向）</span></div>
+      <div class="rows" id="w-rows"></div>
+      <div class="focus" id="w-focus" hidden><h3>今回、特に意識したい関わり方は？</h3><p class="note">動かした中から1つ選ぶと、結果のキャッチコピーになります。次の場で特に意識してみたい関わり方を選んでください。</p><div id="w-focus-opts" style="display:grid;gap:8px"></div></div>
+      <button class="btn or" id="w-go">これで確定して、結果を見る</button>
+    </div>
+  </section>
+</main>
+
+<!-- ============ RESULT ============ -->
+<style>
+.reveal{text-align:center}
+.reveal .in{max-width:900px;margin:0 auto;display:grid;gap:22px;justify-items:center}
+.reveal .pre{font-size:16px;color:var(--onf2)}
+.duo{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,3vw,24px)}
+.duo .main{--m:clamp(132px,30vw,184px)}
+.duo .side{display:grid;gap:8px;justify-items:center;margin-bottom:-4px}
+.duo .side .medal{--m:clamp(58px,13vw,76px)}
+.duo .side small{font:700 12px/1.3 var(--disp);color:var(--peach);white-space:nowrap}
+.duo .side .plus{--m:clamp(58px,13vw,76px);background:transparent;border:3px dashed var(--peach);color:var(--peach)}
+.catch{display:grid;gap:4px;justify-items:center;text-wrap:balance}
+.catch .c1{font:700 clamp(19px,3.6vw,28px)/1.4 var(--disp);color:#fff}
+.catch .c2{font:900 clamp(46px,10vw,84px)/1.1 var(--disp);color:var(--peach);letter-spacing:.02em}
+.persona{display:grid;gap:4px;max-width:34em}
+.persona b{font:700 clamp(18px,3vw,22px)/1.5 var(--disp)}
+.persona span{color:var(--onf2);font-size:15px}
+.focusline{display:grid;gap:4px;font-size:14px;color:var(--onf2);background:color-mix(in srgb,#fff 10%,transparent);padding:12px 20px;border-radius:14px;max-width:34em}
+.focusline b{color:var(--peach);font:700 17px/1.5 var(--disp);text-wrap:balance}
+.save{display:grid;gap:12px;justify-items:center;width:100%;max-width:520px;margin-top:6px}
+.save .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%}
+.save .btns .btn{flex:1 1 200px}
+.save .rc{font-size:14px;color:var(--onf2)}
+.save .rc b{font:900 22px/1 var(--disp);letter-spacing:.1em;color:#fff;margin-left:8px}
+.fband .status{color:var(--onf2)}.fband .status.ok{color:#9FD9C6}.fband .status.ng{color:var(--peach)}
+.lay{display:flex;gap:12px;align-items:center}
+.lay i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--green);font:900 16px/1 var(--disp);font-style:normal}
+.lay h2{font-size:clamp(21px,3.6vw,28px);text-wrap:pretty}
+.lay p{font-size:14px;color:var(--sub)}
+.fold{border-top:1px solid var(--line)}
+.fold:last-child{border-bottom:1px solid var(--line)}
+.fold>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 2px;font:700 19px/1.4 var(--disp)}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"＋";color:var(--green)}
+.fold[open]>summary::after{content:"－"}
+.fold>div{display:grid;gap:12px;padding-bottom:22px}
+.ws .logo-b{width:min(300px,70%);height:auto;display:block}
+@keyframes pop{to{opacity:1;transform:none}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.who{border-radius:20px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;align-content:start}
+.who .medal{--m:60px;grid-row:span 2}
+.who.h{background:var(--tint)}.who.w{background:var(--otint)}
+.who.h .medal{background:var(--bg);color:var(--green);--ring:var(--tint)}.who.h .medal .seal{background:var(--green);color:var(--bg)}
+.who.w .medal{--ring:var(--otint)}
+.who small{font-size:13px;color:var(--sub);line-height:1.4}
+.who h3{font-size:24px}
+.who.h h3{color:var(--green)}.who.w h3{color:var(--orange)}
+.who p,.who .chips{grid-column:1/-1}
+.who p{font-size:15px}
+@media(max-width:560px){.pair{grid-template-columns:1fr}}
+.desc{display:grid;gap:18px;padding:clamp(20px,4vw,32px);border-radius:28px;box-shadow:inset 0 0 0 1px var(--line)}
+.desc.w{background:var(--otint);box-shadow:none;--ring:var(--otint)}
+.dhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.dhead .medal{--m:76px}
+.dhead h2{font:900 clamp(21px,3.6vw,30px)/1.35 var(--disp);margin-top:2px;text-wrap:pretty}
+@media(max-width:520px){.dhead{gap:14px}.dhead .medal{--m:56px}}
+.dgrid{display:grid;gap:12px}
+@media(min-width:640px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.db{padding:16px 18px;border-radius:18px;background:var(--tint)}
+.desc.w .db{background:var(--bg)}
+.db h4{margin:0 0 6px;font:700 16px/1.4 var(--disp);display:flex;gap:8px;align-items:center}
+.db h4::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--green)}
+.db.n h4::before{background:var(--orange)}
+.db.o h4::before{background:var(--sub)}
+.db.h{grid-column:1/-1;background:var(--otint)}.db.h h4::before{background:var(--peach)}
+.db.h h4 small{font:500 12px var(--body);color:var(--sub)}
+.db p{font-size:15px}
+.dopp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;font-size:14px;color:var(--sub)}
+.dopp .medal{--m:52px}
+.dopp b{color:var(--ink);font-family:var(--disp)}
+.changes{list-style:none;margin:0;padding:0;display:grid}
+.changes li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+.changes li:last-child{border-bottom:1px solid var(--line)}
+.changes b{font-family:var(--disp)}
+.changes .mv{color:var(--orange);font-weight:700}
+.map{display:grid;grid-template-columns:4.6em repeat(4,minmax(0,1fr));gap:6px;font-size:12px}
+.map .hd{color:var(--sub);text-align:center;line-height:1.35;display:grid;place-items:center;padding:4px 2px}
+.map .rh{text-align:right;justify-items:end;word-break:keep-all}
+.cell{position:relative;display:grid;justify-items:center;align-content:center;gap:6px;min-height:92px;padding:10px 4px;border:0;border-radius:16px;background:var(--tint);color:var(--ink);text-align:center;transition:transform .15s}
+.cell:hover{transform:translateY(-2px)}
+.cell .ico{width:36px;height:36px;color:var(--green)}
+.cell .n{font:700 12px/1.25 var(--disp);word-break:keep-all;overflow-wrap:anywhere}
+.cell.h{background:var(--green);color:#fff}.cell.h .ico{color:#fff}
+.cell.w{background:var(--orange);color:#fff}.cell.w .ico{color:#fff}
+.cell.h.w{background:linear-gradient(135deg,var(--green) 50%,var(--orange) 50%)}
+.cell.sel{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+@media(max-width:520px){.map{font-size:10px;gap:4px}.cell{min-height:74px}.cell .ico{width:28px;height:28px}.cell .n{font-size:10.5px}}
+.detail{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:18px;border-radius:20px;box-shadow:inset 0 0 0 1px var(--line)}
+.detail .medal{--m:80px}
+.detail h3{font-size:20px}
+.tag{font:700 12px/1 var(--body);padding:4px 10px;border-radius:999px;color:#fff;margin-left:8px;vertical-align:3px}
+.tag.h{background:var(--green)}.tag.w{background:var(--orange)}
+.hints{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hints li{padding:14px 16px;border-radius:14px;background:var(--otint)}
+.hints b{font-family:var(--disp)}
+.hints p{font-size:15px;color:var(--sub)}
+.keep{border-radius:24px;padding:24px;box-shadow:inset 0 0 0 2px var(--green);display:grid;gap:14px}
+.rcode{font:900 30px/1 var(--disp);letter-spacing:.1em;color:var(--green)}
+.keep .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.keep .btns{grid-template-columns:1fr}}
+.status{font-size:14px;color:var(--sub)}.status.ok{color:var(--green)}.status.ng{color:var(--orange)}
+.shot{width:100%;max-width:360px;border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+.ws .in{max-width:720px;margin:0 auto;display:grid;gap:18px}
+.ws .q{font:900 clamp(26px,4.6vw,36px)/1.45 var(--disp)}
+.ws p{color:var(--onf2)}
+.foot{font-size:13px;color:var(--onf2)}
+/* 押せるものには「床」がある：浮いていて、押すと沈む。眺めるだけの絵（表紙の16タイプ、STEP4の16人、メダル）には床をつけない */
+.cell{cursor:pointer;--edge:color-mix(in srgb,var(--green) 30%,transparent);box-shadow:0 4px 0 var(--edge);transition:transform .12s ease,box-shadow .12s ease}
+.cell.h{--edge:#0A4F3D}.cell.w{--edge:#8E3F14}.cell.h.w{--edge:#4F4A2A}
+@media(hover:hover){.cell:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--edge)}}
+.cell:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.cell.sel{transform:translateY(3px);box-shadow:0 1px 0 var(--edge),0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.cell:focus-visible{outline:3px solid var(--peach);outline-offset:3px}
+.map.invite .cell{animation:tapme .46s ease calc(var(--k) * 45ms + .2s) both}
+@keyframes tapme{0%,100%{transform:none;box-shadow:0 4px 0 var(--edge)}45%{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}}
+.detail.pop{animation:dpop .35s ease}
+@keyframes dpop{0%{opacity:.3;transform:translateY(6px)}100%{opacity:1;transform:none}}
+.track input.invite::-webkit-slider-thumb{animation:halo 1.3s ease-out .6s 2}
+.track input.invite::-moz-range-thumb{animation:halo 1.3s ease-out .6s 2}
+@keyframes halo{0%{box-shadow:0 2px 6px rgba(0,0,0,.25),0 0 0 0 rgba(232,131,63,.6)}100%{box-shadow:0 2px 6px rgba(0,0,0,.25),0 0 0 16px rgba(232,131,63,0)}}
+@media (prefers-reduced-motion:reduce){.map.invite .cell,.detail.pop,.track input.invite::-webkit-slider-thumb,.track input.invite::-moz-range-thumb{animation:none}}
+/* 見出しやボタンは、語の途中で改行しない（文節の切れ目にだけ改行の候補を入れる） */
+.ph{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+.catch .c2{font-size:min(clamp(46px,10vw,84px),calc((100vw - 48px) / (var(--len,4) * 1.08)))}
+</style>
+<main id="s-result" hidden>
+  <section class="fband reveal band">
+    <div class="in">
+      <p class="pre pop p1">あなたの現在地は……</p>
+      <div class="duo pop p1" id="r-duo"></div>
+      <h1 class="catch pop p2" id="r-catch"></h1>
+      <div class="persona pop p2" id="r-persona"></div>
+      <p class="focusline pop p3" id="r-focus" hidden></p>
+      <div class="save pop p3">
+        <div class="btns"><button class="btn onf" id="r-img">PDFで保存</button><button class="btn ghost" id="r-copy">文字でコピー</button></div>
+        <p class="rc">結果コード<b id="r-code"></b></p>
+        <p class="status" id="r-status" aria-live="polite"></p>
+        <img class="shot" id="r-shot" alt="結果の画像" hidden>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="sheet">
+      <div class="lay"><i>2</i><div><h2>今の自分と、これからの変化</h2><p>緑は今の自分（現在地）、オレンジはあなたが決めた変化の方向です。回数と%は、20の場面の集計です。</p></div></div>
+      <div class="rows" id="r-rows"></div>
+      <div class="legend"><span><i style="background:var(--green)"></i>今の自分（現在地）</span><span><i style="background:var(--or2)"></i>憧れ（あなたが決めた方向）</span></div>
+      <div><h3 style="font-size:20px;margin-bottom:6px">これから意識したいこと</h3><ul class="changes" id="r-changes"></ul><p class="note" id="r-same" style="margin-top:10px" hidden></p></div>
+      <div style="display:grid;gap:16px" id="r-desc"></div>
+      <button class="btn line" id="r-rewish">憧れを動かし直す</button>
+    </div>
+  </section>
+  <section class="band" style="padding-top:0">
+    <div class="sheet" style="gap:8px">
+      <div class="lay" style="margin-bottom:8px"><i>3</i><div><h2>さらに探る</h2><p>ほかのタイプや、20の場面の答えを見たいときに開いてください。</p></div></div>
+      <details class="fold" id="f-map"><summary>16タイプの地図</summary><div>
+        <p class="note">緑が今の自分（現在地）、オレンジが憧れ。マスをタップすると、そのタイプの4つの選択と人物像が読めます。隣のマスとは、切り口が1つだけ違います。</p>
+        <div class="map" id="r-map"></div>
+        <div class="detail" id="r-detail"></div></div></details>
+      <details class="fold" id="f-ans"><summary>20の場面の答え</summary><div><div class="rows" id="r-answers"></div></div></details>
+      <details class="fold" id="f-hint"><summary>広げられる関わり方のヒント</summary><div><p class="note">憧れの方向にある関わり方の例です。目標ではなく、ヒントとして眺めてください。</p><ul class="hints" id="r-hints"></ul></div></details>
+    </div>
+  </section>
+  <section class="fband band togo">
+    <div class="in">
+      <p class="kicker" style="color:#9FD9C6">STEP 4　違う人に興味を持つ</p>
+      <p class="tq">自分の選び方は、見えてきました。<br>では、違う選び方をする人には、何が見えているのでしょう？</p>
+      <button class="btn onf" id="r-next">違う選び方の人たちに会いに行く</button>
+    </div>
+  </section>
+</main>
+
+<!-- ============ STEP 4（違う人に興味を持つ → ワークショップへ） ============ -->
+<style>
+.togo .in{max-width:720px;margin:0 auto;display:grid;gap:18px;justify-items:start}
+.togo .tq{font:900 clamp(22px,3.6vw,30px)/1.5 var(--disp)}
+.s4hero{text-align:center;overflow:hidden}
+.s4hero .in{max-width:980px;margin:0 auto;display:grid;gap:clamp(22px,3vw,34px);justify-items:center}
+.crowd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,16px);width:min(440px,100%)}
+.crowd .c{position:relative;aspect-ratio:1;border-radius:24%;display:grid;place-items:center;background:color-mix(in srgb,#fff 14%,transparent);color:#fff;animation:litup .6s calc(var(--i) * 110ms + .6s) both}
+.crowd .c .ico{width:56%;height:56%}
+.crowd .c.me{background:#fff;color:#0F7D61;animation:meup .7s .1s both;box-shadow:0 0 0 4px #F5A26A}
+.crowd .c.me b{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);font:700 12px/1 var(--disp);color:#F5A26A;white-space:nowrap}
+@keyframes litup{from{opacity:.12;transform:scale(.7)}}
+@keyframes meup{from{opacity:0;transform:scale(.4)}}
+.s4hero .tq{font:900 clamp(24px,4.4vw,40px)/1.5 var(--disp);text-wrap:balance;animation:fadeup .8s 2.4s both}
+.s4hero .sub{color:var(--onf2);max-width:34em;animation:fadeup .8s 2.8s both}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}}
+.wsteps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:ws}
+@media(min-width:760px){.wsteps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.wsteps li{counter-increment:ws;display:grid;gap:8px;align-content:start;padding:22px;border-radius:22px;background:var(--tint)}
+.wsteps li::before{content:counter(ws);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font:900 16px/1 var(--disp)}
+.wsteps b{font:700 19px/1.45 var(--disp)}
+.wsteps p{font-size:15px;color:var(--sub)}
+.bring{display:grid;gap:18px;align-items:center;padding:clamp(20px,3vw,32px);border-radius:28px;box-shadow:inset 0 0 0 2px var(--green)}
+@media(min-width:760px){.bring{grid-template-columns:minmax(0,1fr) 240px}}
+.bring h3{font-size:clamp(22px,3vw,28px)}
+.bring .btns{display:flex;flex-wrap:wrap;gap:10px}
+.bring img{width:100%;max-width:240px;justify-self:center;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.14)}
+.meet{text-align:center}
+.meet .in{max-width:720px;margin:0 auto;display:grid;gap:20px;justify-items:center}
+.meet .logo-b{width:min(280px,70%);height:auto}
+.meet h2{font:900 clamp(30px,6vw,48px)/1.3 var(--disp)}
+.meet p{color:var(--onf2)}
+.meet .foot{font-size:13px}
+@media(max-width:640px){.s4hero .tq br,.togo .tq br{display:none}}
+@media (prefers-reduced-motion:reduce){.crowd .c,.s4hero .tq,.s4hero .sub{opacity:1!important;transform:none!important}}
+/* ===== 押せるものには「床」がある（ボタン・選択肢・マスに共通）===== */
+.btn,.opt,.seg2 button,.focus label,.abidx button{--lift:4px;--ring:0 0 #0000;box-shadow:var(--ring),0 var(--lift) 0 var(--edge);transition:transform .12s ease,box-shadow .12s ease,background .2s,border-color .2s,filter .2s}
+.btn{--edge:#0A4F3D}
+.btn.or{--edge:#8E3F14}
+.btn.onf{--edge:rgba(0,0,0,.32)}
+.btn.line{--ring:inset 0 0 0 2px var(--green);--edge:color-mix(in srgb,var(--green) 40%,transparent);box-shadow:var(--ring),0 var(--lift) 0 var(--edge)}
+.btn.ghost{--ring:inset 0 0 0 2px color-mix(in srgb,#fff 50%,transparent);--edge:rgba(0,0,0,.3);box-shadow:var(--ring),0 var(--lift) 0 var(--edge)}
+.abend .btn.line{--ring:inset 0 0 0 2px color-mix(in srgb,#fff 70%,transparent);--edge:rgba(0,0,0,.3);box-shadow:var(--ring),0 var(--lift) 0 var(--edge)}
+.opt,.seg2 button{--edge:var(--line)}
+.opt[aria-pressed=true],.seg2 button[aria-pressed=true]{--edge:#0A4F3D}
+.focus label{--ring:inset 0 0 0 2px var(--line);--edge:var(--line)}
+.focus label:has(input:checked){--ring:inset 0 0 0 2px var(--green);--edge:#0A4F3D}
+.abidx button{--ring:inset 0 0 0 1px color-mix(in srgb,#fff 18%,transparent);--edge:rgba(0,0,0,.28)}
+@media(hover:hover){.btn:hover,.opt:hover,.seg2 button:hover,.focus label:hover,.abidx button:hover{--lift:6px;transform:translateY(-2px)}}
+.btn:active,.opt:active,.seg2 button:active,.focus label:active,.abidx button:active,.opt[aria-pressed=true],.seg2 button[aria-pressed=true]{--lift:1px;transform:translateY(3px)}
+.btn:disabled{--lift:0px;transform:none}
+@media(max-width:360px){.s4hero .tq{font-size:22px}.dhead{grid-template-columns:minmax(0,1fr);gap:10px}.dhead .medal{--m:60px}.dhead h2{font-size:20px}}
+@media (prefers-reduced-motion:reduce){.btn,.opt,.seg2 button,.focus label,.abidx button{transition:none}}
+</style>
+<main id="s-ws" hidden>
+  <section class="fband band s4hero">
+    <div class="in">
+      <p class="kicker" style="color:#9FD9C6">STEP 4　違う人に興味を持つ</p>
+      <div class="crowd" id="w4-crowd" aria-hidden="true"></div>
+      <p class="tq" style="margin-top:14px">自分の選び方は、見えてきました。<br>では、違う選び方をする人には、<br>何が見えているのでしょう？</p>
+      <p class="sub">あなたの選び方は、16のうちの1つです。違う選び方をする人には、同じ場面で何が見え、どんな理由で動いているのでしょう？</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="sheet" style="max-width:980px">
+      <div><p class="kicker">次の一歩</p><h2 class="sh" style="margin-top:4px">違う選び方の人と、話してみる</h2><p class="note" style="margin-top:6px">職場の同僚、研修やワークショップで出会う人。自分と違う選び方をする人と話すときは、次の3つを意識してみてください。</p></div>
+      <ol class="wsteps">
+        <li><b>違う選び方の人に聞く</b><p>同じ場面で、何を見て、なぜそう判断し、どう関わっているのかを聞きます。保存した結果を見せ合うと、違いが見つけやすくなります。</p></li>
+        <li><b>自分の選択肢を広げる</b><p>他の人の判断や工夫に触れて、自分の現在地を捉え直します。今日決めた現在地も憧れも、固定されたものではありません。</p></li>
+        <li><b>目指したい場を考える</b><p>増えた選択肢をもとに、自分が目指したい場を考えます。</p></li>
+      </ol>
+      <div class="bring">
+        <div style="display:grid;gap:12px">
+          <h3>この結果を、残しておく</h3>
+          <p class="note">誰かと話すときや、あとで見返すときのために、PDFで保存するか結果コードを控えておいてください。研修やワークショップに参加する方は、当日この結果をもとに話します。</p>
+          <p class="note">結果コード　<b class="rcode" id="w4-code" style="font-size:22px"></b></p>
+          <div class="btns"><button class="btn" id="w4-img">PDFで保存</button><button class="btn line" id="w4-copy">文字でコピー</button></div>
+          <p class="status" id="w4-status" aria-live="polite"></p>
+        </div>
+        <img id="w4-shot" alt="保存する結果の画像">
+      </div>
+    </div>
+  </section>
+  <section class="fband band meet">
+    <div class="in">
+      <svg class="logo-b" id="logo-b" viewBox="0 0 1180 420" role="img" aria-label="Learning Facilitation Journey"></svg>
+      <h2>違う選び方の人に、<br>会いに行こう。</h2>
+      <p>違う選び方をする人との対話で、あなたの選択肢はもっと増えていきます。大切なのは、場に応じて関わり方を選べるようになることです。</p>
+      <button class="btn ghost" id="w4-back">結果にもどる</button>
+      <p class="foot">このチェックは、学術的に検証された診断ではなく、自分の関わり方を振り返るための道具です。16タイプは比喩であり、能力や性格の判定ではありません。</p>
+    </div>
+  </section>
+</main>
+<canvas id="cv" width="1080" height="1720" hidden></canvas>
+
+<script>
+{
+  // ================= content（言葉・名称は検討中の仮案） =================
+  // 設問の版の番号。保存データに入れ、文言を変える前後の回答を集計で分ける。
+  // 次のときに 1 つ上げる。
+  // - 場面の文、選択肢の文、切り口の名前や両側の名前を変えたとき
+  // - 設問を足した、減らした、ID の対応を変えたとき
+  // - タイプの決め方（寄りの判定、コードの割り当て）を変えたとき
+  // タイプの名前や説明文、デザインだけを変えたときは上げない。
+  const QUESTIONS_VERSION = 1;
+  // lens: a/b = 二択の両側。q = [id, 場面, Aの文, Bの文]
+  const LENSES = [
+    { key: "t", name: "つかむ", a: "人の様子", b: "話の中身",
+      go: { a: ["話の中身に加えて、人の様子にも目を向けたい", "人の様子にも目を向けたい", "人の様子の小さな変化に、もっと気づきたい", "人の様子を細やかに見たい"],
+            b: ["人の様子に加えて、話の中身にも目を向けたい", "話の中身にも目を向けたい", "話の中身を、もっと深く捉えたい", "話の中身をもっと深く捉えたい"] },
+      hint: { a: "話の中身に加えて、表情や沈黙の変化を1つ言葉にしてみる", b: "発言を聞きながら「いま論点はいくつあるか」を数えてみる" },
+      ask: "そのとき、自然に先に目が向くのは？",
+      q: [
+        ["t1", "話し合いが、ふと止まった", "参加者一人ひとりの表情や視線の変化", "止まる直前に交わされていた意見や話題"],
+        ["t2", "話し合いが急に盛り上がった", "発言する人と聞いている人の反応", "どんな意見や話題が広がっているか"],
+        ["t3", "参加者どうしで意見が分かれた", "それぞれの人の表情や場の緊張感", "意見の違いや、それぞれの根拠"],
+        ["t4", "一人が少し長めに話している", "周りの人がどう受け止めているか", "話の筋道や、その人が伝えたい結論"],
+        ["t5", "グループごとに、体験の気づきを共有している", "話している人や、聞いている人の反応", "出てきた気づきどうしの共通点や違い"],
+      ] },
+    { key: "s", name: "整える", a: "人のつながり", b: "進め方の見通し",
+      go: { a: ["見通しに加えて、人どうしのつながりもつくりたい", "人のつながりもつくりたい", "人どうしのつながりを、もっと大事にしたい", "つながりをもっと大事にしたい"],
+            b: ["つながりに加えて、進め方の見通しも示したい", "進め方の見通しも示したい", "進め方の見通しを、もっとはっきり示したい", "見通しをはっきり示したい"] },
+      hint: { a: "活動の前に30秒、少人数で今の気分を話してみる", b: "指示を「何を・何分で・どこまで」の3点で出してみる" },
+      ask: "自然に、まず整えたくなるのは？",
+      q: [
+        ["s1", "初対面の6人で活動を始める", "まず、互いに声をかけやすくなる時間をつくる", "まず、活動の目的と進め方を短く共有する"],
+        ["s2", "少し難しい課題に取り組み始める", "まず、困ったときに声をかけ合える関係をつくる", "まず、取り組む順序と到達点を共有する"],
+        ["s3", "意見がかみ合わず、話が進まなくなった", "まず、それぞれが大事にしていることを聞き合う", "まず、話し合う論点と判断の基準を整理して示す"],
+        ["s4", "一部の人ばかりが発言している", "まず、少人数で気軽に声を交わす時間をつくる", "まず、一人ずつ話す時間と順番を決める"],
+        ["s5", "途中から新しい人が活動に加わった", "まず、お互いのことを知る簡単なやりとりを入れる", "まず、ここまでの経緯とこれからの進め方を伝える"],
+      ] },
+    { key: "w", name: "働きかける", a: "引き出す", b: "届ける",
+      go: { a: ["伝えることに加えて、問いかけて引き出したい", "問いかけを増やしたい", "引き出す問いかけを、さらに磨きたい", "問いかけをさらに磨きたい"],
+            b: ["問いかけに加えて、自分の見方や経験も差し出したい", "自分の見方も差し出したい", "届ける言葉を、さらに磨きたい", "伝え方をさらに磨きたい"] },
+      hint: { a: "自分が話したくなったところで、1つ問いに変えてみる", b: "自分の経験や見方を1つ、短く差し出してみる" },
+      ask: "気づきのきっかけに、まずするのは？",
+      q: [
+        ["w1", "「何から考えればいいか分からない」と言われた", "どこまで考えたか、何が引っかかるかを尋ねる", "考える手がかりとなる具体例を一つ示す"],
+        ["w2", "二つの意見がぶつかっている", "それぞれがそう考える理由を尋ねる", "両方を比べるための別の視点を一つ示す"],
+        ["w3", "アイデアは出たが、話が広がらなくなった", "「ほかにどんな見方があるか」と問いを投げる", "参考になる別の分野の事例を一つ紹介する"],
+        ["w4", "体験後に「予想と違う発見があった」と声が出た", "何を見てそう感じたのか、もう少し尋ねる", "その発見を別の角度から捉える視点を一つ示す"],
+        ["w5", "参加者から、予定にはなかった新しい話題が出た", "その話題を出した背景や関心を尋ねる", "その話題に関係する経験や情報を短く紹介する"],
+      ] },
+    { key: "n", name: "残す", a: "意味", b: "行動",
+      go: { a: ["行動に加えて、学びの意味も言葉にしたい", "学びの意味も言葉にしたい", "学びの意味を、もっと深く言葉にしたい", "学びの意味をもっと深めたい"],
+            b: ["学びを、次の具体的な一歩にもつなげたい", "学びを次の一歩につなげたい", "次の一歩を、もっと具体的に決めたい", "次の一歩を具体的にしたい"] },
+      hint: { a: "最後に「つまり、どういうことでしょう？」と1つ聞いてみる", b: "最後に「次に、何を1つ変えますか？」と聞いてみる" },
+      ask: "この経験から、先に何を残したい？",
+      q: [
+        ["n1", "話し合いの終了が近づいている", "この対話で何が大事だったかを言葉にする", "このあと何を試すかを言葉にする"],
+        ["n2", "グループワークがうまくいった", "うまくいった理由や、大切な考え方を言葉にする", "次回もできるよう、具体的な手順を言葉にする"],
+        ["n3", "互いに異なる見方がいくつも出た", "見方の違いから何が分かったかを言葉にする", "その違いを次にどう生かすかを言葉にする"],
+        ["n4", "活動が思うように進まなかった", "何を前提にしていたか、その気づきを言葉にする", "次に同じ場面が来たら何を変えるかを言葉にする"],
+        ["n5", "次の担当者に今回の経験を引き継ぐ", "迷ったとき何を判断基準にしたかを伝える", "似た場面で最初に試せる具体策を伝える"],
+      ] },
+  ];
+  // 16タイプ（名称・人物像は仮案。コードと4つの選択の対応は固定）
+  const TYPES = {
+    A1: ["庭師", "小さな反応を拾い、本人の言葉で気づきを育てる"],
+    A2: ["調律師", "反応を見て問いと流れを整え、気づきを深める"],
+    A3: ["伴走者", "相手を受け止め、本人が選ぶ一歩を引き出す"],
+    A4: ["ゲームマスター", "様子を見てルールを整え、動き方は本人に委ねる"],
+    B1: ["インタビュアー", "発言の奥にある前提を問い、考えを深める"],
+    B2: ["編集者", "論点を編み替え、問いで本質を捉え直す"],
+    B3: ["キャプテン", "意見をつなぎ、どれで行くかを一緒に決める"],
+    B4: ["建築家", "言葉を構造化し、問いを組んで実行へ導く"],
+    C1: ["落語家", "相手の反応を読み、物語で大事なことを伝える"],
+    C2: ["ラジオDJ", "相手の言葉を拾い、経験を交えて視点を広げる"],
+    C3: ["料理人", "相手の状態に合わせ、実践のコツを手渡す"],
+    C4: ["薬剤師", "相談をよく聞き、その人に合う次の一手を手渡す"],
+    D1: ["演出家", "反応を捉えて流れを組み、学びを印象に残す"],
+    D2: ["翻訳家", "話の筋道をほどき、本質を身近な言葉にする"],
+    D3: ["ツアーガイド", "みんなの反応を見ながら、次の道筋を示す"],
+    D4: ["航海士", "論点と目的地を押さえ、具体的な進路を示す"],
+  };
+  // 16タイプの解説（暫定。解説文（案）のドキュメントと同じ内容）
+  // [ひとことで, どんな特徴か, 研修で出やすい強み, 研修で起きやすいつまずき, 研修以外の仕事の場では, 仕事を離れると]
+  const DESC = {
+    A1: ["本人の言葉が出てくるまで、待てる人", "表情や沈黙に目を向け、安心して話せる関係を先につくります。問いかけながら、本人の言葉に込められた意味を一緒に探ります。", "ペア対話で、発言の少なかった受講者も経験を語り始めることがあります。人の目を気にせず、自分の言葉で考えを確かめる時間になります。", "沈黙を大事にするあまり、考える材料が足りなくても待つことがあります。受講者が何から考えればよいか迷っていないか、確かめてみましょう。", "1on1では、まだ整理できていない相談を持ちかけられることがあります。会議で結論が必要なときは、話を区切ることに迷うこともあります。", "友人の集まりでは、輪の外で静かに過ごしている人にも自然と関心が向きます。何気ない会話から、その人が大事にしていることや小さな心境の変化を知る時間を好みます。"],
+    A2: ["場の音を聴きながら、流れを整える人", "参加者の反応を細かく拾いながら、目的と手順で場の枠をつくります。枠の中では問いで考えを引き出し、最後に意味を言葉にします。", "演習で手が止まったときも、目的に立ち返る問いが考える足場になります。受講者は何を探究する時間なのかを捉え直し、理解を深められます。", "流れを整えたい気持ちが強いと、予定外の話題を元に戻したくなります。その話題に学びの芽がないか、進行を修正する前に確かめてみましょう。", "会議では、発言の偏りを見ながら議題を進める役に回ります。意見を求められると、場のバランスを気にして判断を保留することもあります。", "仲間との旅行では、計画そのものよりも、みんなが心地よく過ごせる流れに関心が向きます。予定とその場の気分がうまくかみ合い、自然に会話が弾む時間に面白さを感じます。"],
+    A3: ["相手のペースで、次の一歩に付き添う人", "相手の様子を見て受け止め、関係をつくってから問いかけます。最後は「じゃあ、何からやってみる？」と、本人に行動を選んでもらいます。", "研修の最後に、受講者が「来週はこれだけやる」と自分で決める場面が生まれます。自分の状況に合う一歩を選び、試す意思につながります。", "本人の選択を尊重し、実現の難しさを聞きそびれることがあります。計画に「頑張る」と書かれていたら、何から始めるか確かめてみましょう。", "新しい挑戦をする後輩の相談相手になることがあります。チームで期限を決める場面では、個々の事情を聞くうちに決定が遅れることもあります。", "身近な人が新しい趣味や挑戦を始めると、結果よりもその人自身の変化に関心が向きます。昨日までできなかったことが少しできるようになる、その過程を一緒に楽しみます。"],
+    A4: ["場の動きを見て、段取りを組み替える人", "参加者の反応を見ながら、手順や時間配分をその場で組み替えます。問いで動きを引き出し、最後は具体的な行動につなげます。", "停滞した演習でも、ルールや時間の変更が試行錯誤のきっかけになります。受講者は自分たちで動きながら、次の工夫を見つけやすくなります。", "動きを優先し、振り返る時間を削ることがあります。「何のためだっけ」と声が出たら、活動の目的と経験をつなぎ直す機会にしましょう。", "停滞した企画では、小さく試せる方法を考える役を担います。関係部署の了承が必要な変更では、動き出す前の調整を見落とすこともあります。", "旅行や集まりでは、雨で予定が変わっても、その場で楽しめることを探したくなります。決められた遊び方をこなすより、仲間と新しいルールを考えて試す時間に面白さを感じます。"],
+    B1: ["発言の奥にある「なぜ」を掘る人", "話の中身を追いながら、相手との関係を保って問いを重ねます。発言の前提や背景を聞き出し、その人にとっての意味を明らかにします。", "経験を語る受講者に理由を尋ねると、見過ごしていた前提が浮かぶことがあります。出来事を捉え直し、自分の考えを深めるきっかけになります。", "深く知ろうとして、同じ人に問いを続けることがあります。返答が短くなったり視線がそれたりしたら、質問の負担を確かめる機会にしましょう。", "顧客の要望を掘り下げ、課題を明らかにする役を担います。急ぎの判断が必要な商談では、探究を切り上げる時機に迷うこともあります。", "友人の話では、何があったかだけでなく、なぜそう考えたのかに関心が向きます。普段は接点のない職業や暮らし方の話から、その人なりの物事の見方を知ることも楽しみます。"],
+    B2: ["散らばった話を編み直し、本質を捉える人", "話の構造を見て、目的と進め方をそろえます。散らばった論点を問いで整理し直し、「つまり何が大事か」を言葉にしていきます。", "議論が広がった演習でも、問いを通じて論点同士の関係が見えてきます。受講者はばらばらの意見から、共通する考え方を見いだせます。", "論点の整理に集中し、言葉にならない違和感を拾い損ねることがあります。まとめた直後に、枠に収まらなかった意見がないか聞いてみましょう。", "会議では、複数の意見を整理して論点を共有する役を担います。企画の初期には、まだ育つ余地のある案まで早く分類してしまうこともあります。", "本やニュースに触れると、ばらばらの話に共通する筋を探したくなります。点と点がつながって、物事の見え方が変わる瞬間を何よりの楽しみにしています。"],
+    B3: ["意見をつないで、実行への選択を引き出す人", "話の中身を押さえつつ、人どうしの関係を大事にします。それぞれの意見を引き出してつなぎ、「では、どれで行くか」と選択を促します。", "意見が割れた演習でも、互いの案を生かして選択する機会が生まれます。受講者は決めた理由を共有し、次の行動に納得しやすくなります。", "まとめることを優先し、少数意見を丸めてしまうことがあります。案が決まりかけたときこそ、まだ言えていない懸念がないか聞いてみましょう。", "プロジェクトでは、部署間の意向をつないで合意をつくる役に回ります。決定権が異なる人の希望をどこまで反映するか迷うこともあります。", "仲間との集まりでは、一人で行き先を決めるより、みんなの希望が交わるところを探したくなります。話し合って選んだことを一緒に実行し、思い出を共有する時間を好みます。"],
+    B4: ["言葉を組み立てて、実行の設計図にする人", "論点を構造で捉え、目的と手順をはっきりさせます。問いで必要な要素を引き出し、誰が何をするかの実行計画に組み上げます。", "研修の終盤に、受講者の漠然とした意欲を「いつ・誰と・何を」の計画にできます。職場で試す際の準備を考える手がかりになります。", "計画を組み立てることに意識が向き、本人の迷いを見落とすことがあります。計画表が埋まっても、実行できそうか本人に確かめてみましょう。", "プロジェクトでは、意見を工程や担当に落とす役に回ります。前提が変わったとき、作り込んだ計画の組み直しに時間がかかることもあります。", "新しい趣味やものづくりでは、まだ形のないアイデアをどんな手順で実現できるか考えることを好みます。必要な要素がそろい、思い描いたものが形になる過程に面白さを感じます。"],
+    C1: ["相手の顔を見ながら、物語で伝える人", "聞き手の反応を見て、話しやすい雰囲気をつくってから語ります。自分の経験や例え話を使って、学びの意味を身近なものとして伝えます。", "抽象的な考え方も、物語を通じて受講者の経験と結びつくことがあります。「あの話のように」と、自分の職場を捉え直すきっかけになります。", "話が乗ると、予定より長く語ることがあります。聞き手の反応がよくても、自分の経験に重ねて考える時間が残っているか見直しましょう。", "方針説明では、資料だけでは伝わりにくい背景を語る役を担いやすいです。結論を先に求める相手には、遠回りに聞こえることもあります。", "友人との集まりでは、日常の小さな出来事を面白い話に仕立てたくなります。笑い合うだけでなく、そこに込めた気持ちや出来事の意味が相手に伝わる瞬間をうれしく感じます。"],
+    C2: ["相手の言葉を拾って、視点を広げて返す人", "発言の中身をよく聞き、親しみやすい関係をつくります。拾った言葉に自分の経験や別の視点を重ね、「こういう見方も」と意味を広げます。", "受講者の何気ない一言が、別分野の話と結びつき、新しい見方を生むことがあります。発言した本人も、自分の考えを広げるきっかけになります。", "話題を拾って広げるうちに、元の問いから離れることがあります。事例が増えたときは、今の話が最初の問いとどうつながるか確かめましょう。", "企画会議では、他部署の事例を結びつけて発想を広げます。締め切り前には、選択肢を絞り込むことに物足りなさを感じることもあります。", "会話の中で、相手の話から思いがけない連想が浮かぶのを楽しみます。音楽や本、旅先の出来事など、異なる話題がつながって新しい見方が生まれる時間を好みます。"],
+    C3: ["相手に合わせて、すぐ使えるコツを手渡す人", "相手の状態を見て、安心して話せる関係をつくります。そのうえで「こんな方法もあるよ」と、相手の状況に合わせて実践のコツを手渡します。", "演習で手が止まった受講者には、すぐ試せるコツが動き出す足場になります。小さな成功を通じて、自分にもできそうだと感じる機会になります。", "困っている様子を見ると、先回りして方法を伝えたくなります。受講者が試す前にこちらを見るようになったら、考える余地も確かめましょう。", "新人から、実務のコツを教わる先輩として頼られることがあります。複数人を支える場では、個別の対応に時間がかかることもあります。", "家事や趣味では、手間のかかることを少し楽にする方法を見つけると試したくなります。身近な人にも合う工夫が見つかり、一緒に日々の小さな変化を楽しめることを喜びます。"],
+    C4: ["相談の論点を受けて、次の一手を渡す人", "相談の中身を聞き取り、相手との関係を大切にしながら話します。自分の経験や知識から、次に試せそうな具体的な一手を差し出します。", "個別の相談に具体策が示されると、受講者は自分の状況に合う手段を検討できます。「それなら試せそう」と次の行動を考える材料になります。", "解決策を急いで渡し、相手の状況に合わないことがあります。「うちの職場では」と前置きされたら、適用できる条件を詳しく聞いてみましょう。", "他部署から個別の相談を受け、選択肢を示す役に回ります。相談が集中すると、周囲に判断を任せる機会をつくりにくくなることもあります。", "友人の悩みを聞くと、役立ちそうな情報やお店、方法がいくつも思い浮かびます。相手の事情にぴったり合うものを見つけ、困りごとが少し軽くなることに面白さを感じます。"],
+    D1: ["流れを組み立て、学びを印象に残す人", "相手の反応を見ながら、全体の流れと山場を設計します。ここぞという場面で話や事例を差し出し、学びの意味を印象深く伝えます。", "体験後の一つの話で、受講者の中で出来事と考え方がつながることがあります。印象に残る場面が、後から意味を思い出す手がかりになります。", "山場を意識するあまり、想定外の反応を台本に戻したくなります。受講者自身が何を感じたのか、次の展開を告げる前に聞いてみましょう。", "キックオフやプレゼンでは、聞き手の心に残る構成を考えます。日常の打ち合わせにも準備を重ね、気軽さが薄れることがあります。", "映画や展示、仲間とのイベントでは、どんな順番で体験すると心が動くのかに関心が向きます。場面同士がつながり、思いがけず意味を持つ瞬間に面白さを感じます。"],
+    D2: ["込み入った話を、分かる言葉にほどく人", "話の筋道を整理し、目的と進め方をはっきりさせます。難しい概念や込み入った議論を、相手に分かる言葉に置き換えて届けます。", "専門用語の多いテーマでも、身近な例が受講者の理解を支えます。「自分の仕事で言えば」と考え、概念を捉え直すきっかけになります。", "分かりやすい説明でも、理解したつもりになることがあります。「よく分かりました」と聞いたら、自分の言葉で説明できるか確かめましょう。", "専門部署と現場の間で、共通の言葉をつくる橋渡し役を担いやすいです。かみ砕く過程で、専門的な条件や例外が伝わらなくなることもあります。", "難しい本や話に出会うと、自分の言葉で説明できるまで筋道を考えたくなります。遠い世界の考え方が身近な経験につながり、理解できるものが増えることに面白さを感じます。"],
+    D3: ["みんなの様子を見ながら、次の道筋を示す人", "参加者の様子に気を配りつつ、目的地と行程をはっきり示します。迷っている人には「次はこちらです」と具体的な道筋を伝えます。", "初めての演習でも、手順が分かることで受講者は迷いを減らせます。何をすればよいか見通しを持ち、慣れない方法にも取り組む足場になります。", "道筋を示したいあまり、経験者にも細かく案内することがあります。先に手を動かす人がいたら、どこまで案内が必要か確かめてみましょう。", "新しいメンバーの受け入れでは、仕事の流れを案内する役に回ります。相手が増えると、個別の案内と共通説明の両立に迷うこともあります。", "初めて訪れる場所では、道順だけでなく、同行する人が楽しめそうな景色や体験を調べたくなります。新しい世界への入口を見つけ、みんなでそこへ進む時間を好みます。"],
+    D4: ["目的地を見定めて、具体的な進路を示す人", "論点と目的を押さえ、場の行き先をはっきりさせます。判断に必要な情報や材料を届け、具体的な進路と次の行動を決めていきます。", "判断材料を比べることで、受講者は根拠を持って次の一手を選びやすくなります。職場での意思決定に研修の内容を結びつける足場になります。", "結論を急ぎ、受講者が自分で比べる前に答えを示すことがあります。示した案に加えて、受講者自身の選択肢がないか聞いてみましょう。", "方針が定まらない会議では、判断基準と候補を示す役に回ります。関係者の利害が異なる場では、合理的な案だけで合意できないこともあります。", "旅行や大きな買い物では、情報を集めて選択肢の違いを比較することを楽しみます。何を大切にするかが見え、納得できる行き先を自分たちで選べたときに手応えを感じます。"],
+  };
+  // 16タイプのアイコン（48×48の線画。タイプ名の道具をモチーフにしている）
+  const ICONS = {
+    A1: ["M24 41 V22", "M24 30 C15 30 10 25 10 16 C19 16 24 21 24 30 Z", "M24 23 C24 14 29 9 38 9 C38 18 33 23 24 23 Z", "M10 41 H38"], // 芽
+    A2: ["M18 6 V20 C18 25 21 28 24 28 C27 28 30 25 30 20 V6", "M24 28 V42", "M36 12 C38.5 14.5 38.5 19.5 36 22", "M41 8 C45 13 45 21 41 26"], // 音叉
+    A3: ["M5 35 V27 C5 22 7 18 10 16 L16 22 C18 24 22 25 26 25 L35 27 C40 28 43 31 43 35 Z", "M5 30.5 H43", "M18 21.5 L21.5 17.5", "M23 23.5 L26.5 19.5"], // ランニングシューズ
+    A4: ["M14 8 H34 A6 6 0 0 1 40 14 V34 A6 6 0 0 1 34 40 H14 A6 6 0 0 1 8 34 V14 A6 6 0 0 1 14 8 Z", "M15.5 17 A1.5 1.5 0 1 1 18.5 17 A1.5 1.5 0 1 1 15.5 17 Z", "M29.5 17 A1.5 1.5 0 1 1 32.5 17 A1.5 1.5 0 1 1 29.5 17 Z", "M22.5 24 A1.5 1.5 0 1 1 25.5 24 A1.5 1.5 0 1 1 22.5 24 Z", "M15.5 31 A1.5 1.5 0 1 1 18.5 31 A1.5 1.5 0 1 1 15.5 31 Z", "M29.5 31 A1.5 1.5 0 1 1 32.5 31 A1.5 1.5 0 1 1 29.5 31 Z"], // サイコロ
+    B1: ["M18 12 A6 6 0 0 1 30 12 V22 A6 6 0 0 1 18 22 Z", "M12 21 C12 29 17 33 24 33 C31 33 36 29 36 21", "M24 33 V41", "M17 41 H31"], // マイク
+    B2: ["M9 39 L11 31 L31 11 L37 17 L17 37 Z", "M27 15 L33 21", "M11 31 L17 37", "M25 41 H40"], // ペン
+    B3: ["M7 16 C17 20 31 20 41 16 V32 C31 36 17 36 7 32 Z", "M28.5 22.5 A5.5 5.5 0 1 0 28.5 30.5"], // キャプテンマーク
+    B4: ["M21 11 A3 3 0 1 1 27 11 A3 3 0 1 1 21 11 Z", "M24 5 V8", "M22.5 13.5 L13 41", "M25.5 13.5 L35 41", "M15 33 C20 37 28 37 33 33"], // コンパス
+    C1: ["M24 41 L8 19 A27 27 0 0 1 40 19 Z", "M24 41 L15.5 15.5", "M24 41 L24 14", "M24 41 L32.5 15.5"], // 扇子
+    C2: ["M9 30 V25 A15 15 0 0 1 39 25 V30", "M10 28 H16 V41 H10 A3 3 0 0 1 7 38 V31 A3 3 0 0 1 10 28 Z", "M38 28 H32 V41 H38 A3 3 0 0 0 41 38 V31 A3 3 0 0 0 38 28 Z"], // ヘッドホン
+    C3: ["M10 23 H38 V34 A6 6 0 0 1 32 40 H16 A6 6 0 0 1 10 34 Z", "M7 23 H41", "M10 28 H5", "M38 28 H43", "M18 17 C16 14 20 12 18 8", "M24 17 C22 14 26 12 24 8", "M30 17 C28 14 32 12 30 8"], // 鍋
+    C4: ["M10.1 27.9 L23.9 14.1 A9.9 9.9 0 0 1 37.9 28.1 L24.1 41.9 A9.9 9.9 0 0 1 10.1 27.9 Z", "M17 21 L31 35", "M36 6 V14", "M32 10 H40"], // カプセル
+    D1: ["M9 20 H15 L33 10 V38 L15 28 H9 Z", "M16 28.5 L19 39 H24 L21.5 30.5", "M38 18 C40.5 21 40.5 27 38 30", "M42 14 C46 19 46 29 42 34"], // メガホン
+    D2: ["M6 6 H30 V22 H16 L10 28 V22 H6 Z", "M12 14 H24", "M18 26 H42 V40 H38 V45 L32 40 H18 Z", "M24 33 H36"], // 吹き出し
+    D3: ["M14 6 V43", "M14 8 H37 L31.5 15 L37 22 H14", "M9 43 H19"], // 旗
+    D4: ["M6 24 A18 18 0 1 1 42 24 A18 18 0 1 1 6 24 Z", "M24 10 L29 24 L24 38 L19 24 Z", "M19 24 H29", "M24 3 V6", "M24 42 V45"], // 羅針盤
+  };
+
+  // ================= model =================
+  const codeOf = (v) => v.w === "a"
+    ? (v.t === "a" ? "A" : "B") + ({ aa: 1, ab: 2, ba: 3, bb: 4 })[v.n + v.s]
+    : (v.s === "a" ? "C" : "D") + ({ aa: 1, ba: 2, ab: 3, bb: 4 })[v.t + v.n];
+  const ROWS = [["a", "a"], ["a", "b"], ["b", "b"], ["b", "a"]]; // [t, n]
+  const COLS = [["a", "a"], ["a", "b"], ["b", "b"], ["b", "a"]]; // [s, w]
+  const L = Object.fromEntries(LENSES.map((l) => [l.key, l]));
+  const ALL = [];
+  ROWS.forEach(([t, n], ri) => COLS.forEach(([s, w], ci) => ALL.push({ v: { t, n, s, w }, ri, ci, code: codeOf({ t, n, s, w }) })));
+  const BYCODE = Object.fromEntries(ALL.map((x) => [x.code, x]));
+  const sideOfPct = (p) => (p >= 60 ? "b" : "a");
+  const sides = (p) => Object.fromEntries(LENSES.map((l) => [l.key, sideOfPct(p[l.key])]));
+  const sideName = (l, sd) => (sd === "a" ? l.a : l.b);
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+  // canonical question list (lens order) — used for scoring and the result code
+  const QS = [];
+  LENSES.forEach((l, li) => l.q.forEach((q, qi) => QS.push({ li, qi, lens: l, id: q[0], scene: q[1], a: q[2], b: q[3], swap: false })));
+  // display order: one scene from each lens per round, lens order rotated each round
+  const ORDER = [];
+  for (let r = 0; r < 5; r++) for (let k = 0; k < 4; k++) { const li = (k + r) % 4; ORDER.push(li * 5 + r); }
+
+  let ans = new Array(QS.length).fill(null); // canonical index → "a" | "b"
+  let pos = 0, base = null, wish = null, screen = "s-intro", answeredAt = null;
+  const qAt = () => ORDER[pos];
+
+  // data structure kept ready for a future backend
+  function record() {
+    return {
+      version: 5, questionsVersion: QUESTIONS_VERSION, answeredAt,
+      answers: Object.fromEntries(QS.map((q, i) => [q.id, ans[i]])),
+      base: { ...base }, baseCode: codeOf(sides(base)), // 20の場面の集計
+      selfAdjusted: { ...adj }, selfCode: selfCode(), // 本人が選んだ現在地
+      aspiration: { ...wish }, aspirationCode: codeOf(sides(wish)),
+      resultCode: encode(),
+    };
+  }
+
+  // ================= crests (one quadrant per lens; round = a side, square = b side), icons, medals =================
+  const QUAD = {
+    t: { a: "M48,48 L48,2 A46,46 0 0 0 2,48 Z", b: [2, 2] },
+    s: { a: "M52,48 L52,2 A46,46 0 0 1 98,48 Z", b: [52, 2] },
+    w: { a: "M48,52 L2,52 A46,46 0 0 0 48,98 Z", b: [2, 52] },
+    n: { a: "M52,52 L98,52 A46,46 0 0 1 52,98 Z", b: [52, 52] },
+  };
+  function crest(v, cls = "") {
+    return `<svg class="crest ${cls}" viewBox="0 0 100 100" aria-hidden="true">${Object.keys(QUAD).map((k) => v[k] === "a" ? `<path d="${QUAD[k].a}"/>` : `<rect x="${QUAD[k].b[0]}" y="${QUAD[k].b[1]}" width="46" height="46" rx="7"/>`).join("")}</svg>`;
+  }
+  const icon = (code) => `<svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${ICONS[code].map((d) => `<path d="${d}"/>`).join("")}</svg>`;
+  const medal = (code, tone, seal = true) => `<span class="medal ${tone}">${icon(code)}${seal ? `<span class="seal">${crest(BYCODE[code].v)}</span>` : ""}</span>`;
+
+  // ================= navigation =================
+  const SCREENS = ["s-intro", "s-about", "s-ready", "s-quiz", "s-style", "s-wish", "s-result", "s-ws"];
+  function show(id) { screen = id; $("cp").hidden = true; SCREENS.forEach((s) => ($(s).hidden = s !== id)); $("nav").hidden = id === "s-intro"; if (id === "s-intro") refreshLast(); window.scrollTo(0, 0); }
+  $("nav-home").onclick = () => show("s-intro");
+  $("nav-back").onclick = () => {
+    if (screen === "s-ready") { if (rstep > 0) { rstep--; renderReady(); } else show("s-intro"); }
+    else if (screen === "s-quiz") { $("cp").hidden = true; if (pos > 0) { pos--; renderQ(-1); } else { rstep = READY.length - 1; renderReady(); show("s-ready"); } }
+    else if (screen === "s-style") { pos = ORDER.length - 1; renderQ(); show("s-quiz"); }
+    else if (screen === "s-wish") { renderStyle(); show("s-style"); }
+    else if (screen === "s-result") { renderWish(); show("s-wish"); }
+    else if (screen === "s-ws") show("s-result");
+    else if (screen === "s-about") show("s-intro");
+  };
+
+  // ================= intro atlas + gallery =================
+  (function atlas() {
+    const el = $("atlas"), home = "A3", aim = "D2";
+    el.innerHTML = `<div class="grid">${ROWS.map((_, ri) => COLS.map((_, ci) => { const x = ALL.find((a) => a.ri === ri && a.ci === ci); return `<div class="t${x.code === home ? " h" : ""}${x.code === aim ? " w" : ""}" data-c="${x.code}">${crest(x.v)}</div>`; }).join("")).join("")}</div>`;
+    const draw = () => {
+      el.querySelector("svg.route")?.remove();
+      const r0 = el.getBoundingClientRect(); if (!r0.width) return;
+      const ctr = (c) => { const r = el.querySelector(`[data-c="${c}"]`).getBoundingClientRect(); return [r.left + r.width / 2 - r0.left, r.top + r.height / 2 - r0.top]; };
+      const [x1, y1] = ctr(home), [x2, y2] = ctr(aim), mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      const d = `M${x1},${y1} Q${mx + (y2 - y1) * 0.3},${my - (x2 - x1) * 0.3} ${x2},${y2}`;
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const token = still ? "" : `<circle r="7" fill="#E8833F" stroke="#fff" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.8;1" dur="3.6s" begin="1.2s" repeatCount="indefinite"/><animateMotion path="${d}" keyPoints="0;1;1" keyTimes="0;.75;1" calcMode="linear" dur="3.6s" begin="1.2s" repeatCount="indefinite"/></circle>`;
+      el.insertAdjacentHTML("beforeend", `<svg class="route" aria-hidden="true"><path pathLength="100" d="${d}"/>${token}</svg>`);
+    };
+    const atlasObs = new ResizeObserver(draw); atlasObs.observe(el);
+    const lane = (codes, dir, row) => {
+      const set = (k) => codes.map((c, i) => `<div class="tile${k === 0 ? " in" : ""}${(i + row) % 4 === 3 ? " w" : ""}" style="--i:${i + row * 8}"${k ? ' aria-hidden="true"' : ""}>${medal(c, "t", false)}<span>${esc(TYPES[c][0])}</span></div>`).join("");
+      return `<div class="belt ${dir}">${[0, 1, 2, 3].map(set).join("")}</div>`;
+    };
+    const codes = ALL.map((x) => x.code);
+    $("flow").innerHTML = lane(codes.slice(0, 8), "l", 0) + lane(codes.slice(8), "r", 1);
+  })();
+
+  // ================= LFJ logos（前回冊子のロゴを継承した3案。緑の地の上では白と淡い緑で描く） =================
+  const LOGO_FONT = 'font-family="Inter, \'Helvetica Neue\', Arial, sans-serif" font-weight="600" letter-spacing="-.02em"';
+  // A: LFSMの紋章（4つの切り口）と3段のロゴタイプ（ヒーローのタイトル）。前回冊子のロゴとは別の新しい組み方
+  $("logo-a").innerHTML = `<g transform="translate(0 30)"><path d="M150 150 L150 8 A142 142 0 0 0 8 150 Z" fill="#fff"/><rect x="162" y="8" width="142" height="142" rx="20" fill="#CFEBDD"/><rect x="8" y="162" width="142" height="142" rx="20" fill="#9FD9C6"/><path d="M162 162 L304 162 A142 142 0 0 1 162 304 Z" fill="#E8833F"/></g>
+    <path d="M90 410 C 260 470, 560 470, 900 400" fill="none" stroke="#9FD9C6" stroke-width="8" stroke-linecap="round" stroke-dasharray="0.1 20"/><circle cx="90" cy="410" r="14" fill="#fff"/><circle cx="900" cy="400" r="16" fill="#E8833F"/>
+    <g ${LOGO_FONT} font-size="104" fill="#fff"><text x="356" y="120">Learning</text><text x="356" y="232">Facilitation</text><text x="356" y="344">Journey</text></g>`;
+  // B: 16マスの地図と素→憧れのルート＋3段のロゴタイプ（保存画像とワークショップの帯）
+  function logoB(light) {
+    const S = 88, G = 12, O = 20, ctr = (r, c) => [O + c * (S + G) + S / 2, O + r * (S + G) + S / 2];
+    const base = light ? "rgba(255,255,255,.14)" : "#E3F1E4", home = light ? "#fff" : "#169E78", ink = light ? "#fff" : "#169E78", rt = light ? "#9FD9C6" : "#0F7D61";
+    let g = "";
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { const h = r === 1 && c === 0, a = r === 3 && c === 2; g += `<rect x="${O + c * (S + G)}" y="${O + r * (S + G)}" width="${S}" height="${S}" rx="16" fill="${h ? home : a ? "#E8833F" : base}"/>`; }
+    const [x1, y1] = ctr(1, 0), [x2, y2] = ctr(3, 2);
+    g += `<path d="M${x1},${y1} Q${x1 + 150},${y1 + 10} ${x2},${y2}" fill="none" stroke="${rt}" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.1 16"/>`;
+    g += `<circle cx="${x1}" cy="${y1}" r="14" fill="${light ? "#0E4D3F" : "#fff"}"/><circle cx="${x2}" cy="${y2}" r="14" fill="#fff"/>`;
+    return g + `<g ${LOGO_FONT} font-size="118" fill="${ink}"><text x="440" y="130">Learning</text><text x="440" y="260">Facilitation</text><text x="440" y="390">Journey</text></g>`;
+  }
+  $("logo-b").innerHTML = logoB(true);
+  // C: 横一行のロゴタイプに、素から憧れへのルート（ヘッダー）
+  $("logo-c").innerHTML = `<text x="0" y="150" font-size="138" fill="#fff" ${LOGO_FONT}>Learning Facilitation Journey</text>
+    <path d="M18 205 C 500 285, 1350 285, 1900 195" fill="none" stroke="#9FD9C6" stroke-width="10" stroke-linecap="round" stroke-dasharray="0.1 24"/>
+    <circle cx="18" cy="205" r="18" fill="#fff"/><circle cx="1900" cy="195" r="22" fill="#E8833F"/>`;
+  $("logo-c").parentElement.onclick = () => { if (screen !== "s-quiz") show("s-intro"); };
+
+  // ================= scene rooms（場面ごとの情景。研修・ワークショップ・会議の場を、場面ごとに違う配置で描く） =================
+  // [場, 配置, 人の状態{i:"on"|"dim"|"you"}, 吹き出し[[i,種類]], 小道具[]]
+  // 配置: table=丸テーブル / meeting=会議の長机 / lecture=講義 / groups=島ごとのグループワーク / circle=机なしの輪 / online=オンラインの画面 / wall=付箋の壁 / pair=ひざを寄せて
+  const ROOM = {
+    t1: ["研修のグループワークで", "table", { 5: "you" }, [[0, "dots"], [2, "dots"], [4, "dots"]], ["sheet"]],
+    t2: ["ワークショップで", "table", { 3: "dim", 4: "dim" }, [[0, "talk"], [1, "spark"], [2, "talk"]], []],
+    t3: ["会議で", "meeting", { 1: "on", 6: "on" }, [[1, "talk"], [6, "talk"]], ["clash", "screen"]],
+    t4: ["会議で", "meeting", { 2: "on" }, [[2, "long"]], ["screen"]],
+    t5: ["研修の振り返りで", "groups", {}, [[0, "talk"], [4, "idea"], [8, "talk"]], ["walk"]],
+    s1: ["ワークショップの始まりに", "circle", { 0: "you" }, [], ["far"]],
+    s2: ["研修のグループワークで", "groups", {}, [[1, "q"], [5, "dots"], [9, "q"]], ["sheets"]],
+    s3: ["会議で", "table", { 1: "on", 4: "on", 5: "you" }, [[1, "talk"], [4, "q"], [2, "dots"]], ["board"]],
+    s4: ["オンライン会議で", "online", { 1: "on", 3: "on", 2: "dim", 4: "dim", 5: "dim" }, [[1, "talk"], [3, "talk"]], ["mute"]],
+    s5: ["ワークショップで", "table", {}, [[0, "talk"]], ["door"]],
+    w1: ["研修のグループワークで", "pair", { 1: "dim" }, [[1, "dots"]], ["sheet"]],
+    w2: ["研修のグループワークで", "table", { 0: "on", 3: "on", 5: "you" }, [[0, "talk"], [3, "talk"]], ["clash"]],
+    w3: ["ワークショップで", "wall", {}, [[2, "dots"]], []],
+    w4: ["研修の振り返りで", "lecture", { 2: "on" }, [[2, "idea"]], ["board"]],
+    w5: ["会議で", "meeting", { 5: "on" }, [[5, "idea"]], []],
+    n1: ["会議で", "meeting", {}, [], ["clock", "screen"]],
+    n2: ["ワークショップで", "circle", { 0: "you" }, [[2, "check"], [4, "spark"], [6, "check"]], ["notes6"]],
+    n3: ["研修で", "groups", {}, [[0, "circle"], [4, "square"], [8, "tri"]], []],
+    n4: ["ワークショップの振り返りで", "circle", { 0: "you" }, [[3, "dots"]], ["chart"]],
+    n5: ["引き継ぎの場で", "pair", { 2: "dim", 3: "dim" }, [[1, "talk"]], ["sheet"]],
+  };
+  function roomSVG(id) {
+    const [tag, lay, st, bub, ex] = ROOM[id], W = 300, F = "#0E4D3F", M = "#9FD9C6", Y = "#F5A26A";
+    let back = "", g = "", seats = []; // seat = [x, y, lookX, lookY]
+    const ring = (n, cx, cy, rx, ry, lx = cx, ly = cy) => Array.from({ length: n }, (_, k) => { const a = (-90 + (360 * (k + 0.5)) / n) * Math.PI / 180; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a), lx, ly]; });
+    const tablePad = (x, y, w, h, r) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#fff" fill-opacity=".13"/>`;
+    if (lay === "table") { back += tablePad(98, 56, 104, 52, 24); seats = ring(6, 150, 82, 96, 46); }
+    if (lay === "meeting") {
+      back += tablePad(64, 66, 172, 34, 8);
+      seats = [92, 136, 180, 224].flatMap((x) => [[x - 8, 50, x - 8, 83]]).concat([92, 136, 180, 224].map((x) => [x - 8, 116, x - 8, 83]));
+      if (ex.includes("screen")) back += `<rect x="252" y="50" width="12" height="66" rx="3" fill="${M}" fill-opacity=".55"/><path d="M247 62 V104" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>`;
+    }
+    if (lay === "lecture") {
+      back += `<rect x="86" y="6" width="128" height="26" rx="4" fill="#fff" fill-opacity=".2"/><path d="M98 15 H170 M98 23 H150" stroke="#fff" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round"/>`;
+      [88, 124].forEach((y) => (back += `<rect x="38" y="${y - 22}" width="224" height="7" rx="3.5" fill="#fff" fill-opacity=".13"/>`));
+      seats = [88, 124].flatMap((y) => [66, 122, 178, 234].map((x) => [x + (y === 124 ? 0 : 0), y, 150, 30]));
+      seats.push([150, 46, 150, 150]);
+    }
+    if (lay === "groups") {
+      [[62, 96], [150, 54], [238, 96]].forEach(([x, y]) => { back += `<circle cx="${x}" cy="${y}" r="17" fill="#fff" fill-opacity=".13"/>`; seats.push(...ring(4, x, y, 30, 26)); });
+      if (ex.includes("sheets")) [[62, 96], [150, 54], [238, 96]].forEach(([x, y]) => (back += `<rect x="${x - 7}" y="${y - 9}" width="14" height="18" rx="2" fill="#fff" fill-opacity=".8"/>`));
+      if (ex.includes("walk")) back += `<path d="M48 140 C 90 128, 120 126, 146 122" fill="none" stroke="${Y}" stroke-width="2.5" stroke-dasharray=".1 7" stroke-linecap="round"/>`;
+      seats.push([156, 124, 238, 96]);
+    }
+    if (lay === "circle") {
+      back += `<ellipse cx="150" cy="82" rx="66" ry="28" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-dasharray="4 6"/>`;
+      seats = ring(ex.includes("far") ? 6 : 8, 150, 82, 112, 54);
+    }
+    if (lay === "wall") {
+      back += `<rect x="40" y="6" width="220" height="56" rx="6" fill="#fff" fill-opacity=".16"/>`;
+      for (let r = 0; r < 2; r++) for (let c = 0; c < 8; c++) {
+        const x = 52 + c * 25, y = 14 + r * 23, blank = (r * 8 + c) % 5 === 3 || (r === 1 && c > 4);
+        back += blank ? `<rect x="${x}" y="${y}" width="17" height="17" rx="2" fill="none" stroke="#fff" stroke-opacity=".45" stroke-dasharray="3 3"/>` : `<rect x="${x}" y="${y}" width="17" height="17" rx="2" fill="${(r + c) % 3 ? M : "#fff"}" fill-opacity=".85"/>`;
+      }
+      seats = [[62, 106], [104, 118], [146, 122], [188, 118], [226, 106]].map(([x, y]) => [x, y, 150, 30]);
+      seats.push([270, 132, 150, 30]);
+    }
+    if (lay === "pair") { back += tablePad(110, 60, 80, 44, 14); seats = [[150, 40, 150, 82], [118, 122, 150, 82], [182, 122, 150, 82], [84, 78, 150, 82]]; }
+    // props
+    const has = (k) => ex.includes(k);
+    if (has("board") && lay !== "lecture") back += `<rect x="104" y="4" width="92" height="22" rx="4" fill="#fff" fill-opacity=".2"/><path d="M114 12 H160 M114 19 H148" stroke="#fff" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round"/>`;
+    if (has("chart")) back += `<path d="M120 64 L136 72 L150 68 L164 92 L180 98" fill="none" stroke="${M}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="164" cy="92" r="4" fill="${Y}"/>`;
+    if (has("clock")) back += `<circle cx="34" cy="28" r="15" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".7" stroke-width="2.5"/><path d="M34 19 V28 L41 32" fill="none" stroke="${Y}" stroke-width="2.6" stroke-linecap="round"/>`;
+    if (has("sheet")) { const [x, y] = lay === "pair" ? [150, 82] : [150, 82]; back += `<rect x="${x - 13}" y="${y - 16}" width="26" height="32" rx="3" fill="#fff" fill-opacity=".85"/><path d="M${x - 7} ${y - 7} H${x + 7} M${x - 7} ${y} H${x + 7}" stroke="${F}" stroke-width="1.8"/><path d="M${x - 7} ${y + 7} H${x - 1}" stroke="${F}" stroke-width="1.8" stroke-dasharray="2 3"/>`; }
+    if (has("notes6")) back += [[-40, -12], [-20, -2], [0, -16], [18, 0], [-30, 8], [30, -12], [6, 10]].map(([dx, dy], k) => `<rect x="${150 + dx}" y="${82 + dy}" width="15" height="15" rx="2" fill="${k % 3 ? M : Y}" fill-opacity=".9"/>`).join("");
+    if (has("cal")) back += `<rect x="130" y="62" width="40" height="38" rx="5" fill="#fff" fill-opacity=".85"/><rect x="130" y="62" width="40" height="11" rx="5" fill="${Y}"/><path d="M138 82 H146 M154 82 H162 M138 91 H146" stroke="${F}" stroke-width="2.4" stroke-linecap="round"/>`;
+    if (has("door")) back += `<rect x="264" y="52" width="30" height="60" rx="4" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 4"/>`;
+    // people（上から見た頭と肩。online は正面向きの画面）
+    const person = (x, y, lx, ly, s, i) => {
+      const dx = lx - x, dy = ly - y, d = Math.hypot(dx, dy) || 1, ux = -dx / d, uy = -dy / d;
+      const you = s === "you", col = you ? Y : "#fff", op = s === "dim" ? 0.3 : s === "on" || you ? 1 : 0.8;
+      return `<g class="pp" style="--d:${i * 45}ms" opacity="${op}"><circle cx="${(x + ux * 6).toFixed(1)}" cy="${(y + uy * 5).toFixed(1)}" r="13.5" fill="${col}" fill-opacity=".45"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="${col}"/></g>${you ? `<text x="${x.toFixed(1)}" y="${(y + (y > 120 ? -16 : 24)).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${Y}" font-family="sans-serif">あなた</text>` : ""}`;
+    };
+    if (lay === "online") {
+      seats = [];
+      [[16, 12], [110, 12], [204, 12], [16, 80], [110, 80], [204, 80]].forEach(([x, y], i) => {
+        const s = st[i], you = s === "you", c = you ? Y : "#fff", op = s === "dim" ? 0.35 : 1;
+        back += `<g class="pp" style="--d:${i * 45}ms"><rect x="${x}" y="${y}" width="80" height="58" rx="7" fill="#fff" fill-opacity="${s === "on" ? 0.2 : 0.1}" stroke="${you ? Y : s === "on" ? M : "none"}" stroke-width="3"/><g opacity="${op}"><circle cx="${x + 40}" cy="${y + 24}" r="9" fill="${c}"/><path d="M${x + 22} ${y + 58} C${x + 22} ${y + 40} ${x + 58} ${y + 40} ${x + 58} ${y + 58} Z" fill="${c}" fill-opacity=".6"/></g>${has("mute") && s === "dim" ? `<path d="M${x + 66} ${y + 8} l8 8 M${x + 74} ${y + 8} l-8 8" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>` : ""}${you ? `<text x="${x + 8}" y="${y + 14}" font-size="10" font-weight="700" fill="${Y}" font-family="sans-serif">あなた</text>` : ""}</g>`;
+        seats.push([x + 40, y + 24, x + 40, y + 60]);
+      });
+    } else {
+      const special = { lecture: seats.length - 1, groups: seats.length - 1, wall: seats.length - 1, pair: 0 }[lay];
+      seats.forEach(([x, y, lx, ly], i) => (g += person(x, y, lx, ly, i === special ? "you" : st[i], i)));
+    }
+    if (has("door")) g += `<g class="pp" style="--d:400ms"><circle cx="279" cy="82" r="9" fill="${Y}"/></g><path d="M262 96 q-8 4 -14 2" fill="none" stroke="${Y}" stroke-width="2.4" stroke-linecap="round"/>`;
+    // bubbles
+    const inner = (k, w) => ({
+      dots: `<circle cx="-7" cy="0" r="2.2"/><circle cx="0" cy="0" r="2.2"/><circle cx="7" cy="0" r="2.2"/>`,
+      talk: `<path d="M-9 -3 H9 M-9 3 H4" stroke="${F}" stroke-width="2" stroke-linecap="round"/>`,
+      long: `<path d="M-${w / 2 - 8} -5 H${w / 2 - 8} M-${w / 2 - 8} 0 H${w / 2 - 8} M-${w / 2 - 8} 5 H${w / 2 - 20}" stroke="${F}" stroke-width="2" stroke-linecap="round"/>`,
+      q: `<text x="0" y="5" text-anchor="middle" font-size="14" font-weight="900" fill="${F}" font-family="sans-serif">?</text>`,
+      idea: `<path d="M0 -7 A5 5 0 0 1 4 1 L3 3 H-3 L-4 1 A5 5 0 0 1 0 -7 Z M-2 6 H2" fill="none" stroke="${F}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`,
+      check: `<path d="M-6 0 L-2 4 L6 -4" fill="none" stroke="${F}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
+      circle: `<circle r="5" fill="none" stroke="${F}" stroke-width="2"/>`,
+      square: `<rect x="-5" y="-5" width="10" height="10" fill="none" stroke="${F}" stroke-width="2"/>`,
+      tri: `<path d="M0 -6 L6 5 H-6 Z" fill="none" stroke="${F}" stroke-width="2" stroke-linejoin="round"/>`,
+    })[k];
+    const bubble = (x, y, k, i) => {
+      if (k === "spark") return `<g transform="translate(${(x + (x < 150 ? -18 : 18)).toFixed(1)} ${(y - 18).toFixed(1)})"><g class="bb" style="--d:${300 + i * 120}ms"><path d="M-6 -6 L-2 -1 M6 -6 L2 -1 M0 -9 V-2" stroke="${Y}" stroke-width="2.6" stroke-linecap="round"/></g></g>`;
+      const w = k === "long" ? 66 : 32, h = k === "long" ? 26 : 20, up = y > 26 + h;
+      let bx = x + (x < 130 ? -12 : x > 170 ? 12 : 0), by = up ? y - 26 : y + 26;
+      bx = Math.min(W - w / 2 - 4, Math.max(w / 2 + 4, bx)); by = Math.min(148 - h / 2, Math.max(h / 2 + 2, by));
+      const tx = Math.max(-w / 2 + 8, Math.min(w / 2 - 8, x - bx));
+      const tail = up ? `M${(tx - 4).toFixed(1)} ${h / 2 - 1} L${tx.toFixed(1)} ${h / 2 + 6} L${(tx + 4).toFixed(1)} ${h / 2 - 1} Z` : `M${(tx - 4).toFixed(1)} ${-h / 2 + 1} L${tx.toFixed(1)} ${-h / 2 - 6} L${(tx + 4).toFixed(1)} ${-h / 2 + 1} Z`;
+      return `<g transform="translate(${bx.toFixed(1)} ${by.toFixed(1)})"><g class="bb" style="--d:${300 + i * 120}ms"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="9" fill="#fff"/><path d="${tail}" fill="#fff"/><g fill="${F}">${inner(k, w)}</g></g></g>`;
+    };
+    bub.forEach(([i, k], j) => {
+      const [x, y] = seats[i];
+      if (lay === "online") g += `<g transform="translate(${x + 24} ${y - 12})"><g class="bb" style="--d:${300 + j * 120}ms"><rect x="-4" y="-10" width="30" height="20" rx="8" fill="#fff"/><path d="M-1 4 L-8 9 L3 7 Z" fill="#fff"/><g transform="translate(11 0)">${inner(k, 30)}</g></g></g>`;
+      else g += bubble(x, y, k, j);
+    });
+    if (lay === "lecture") { const [x, y] = seats[seats.length - 1]; g += bubble(x + 46, y - 4, "talk", 2); }
+    if (has("clash")) g += `<g transform="translate(150 83)"><g class="bb" style="--d:600ms"><path d="M-3 -12 L3 -3 L-3 0 L3 10" fill="none" stroke="${Y}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g></g>`;
+    return `<svg viewBox="0 0 ${W} 150" role="img" aria-label="${esc(tag)}の様子">${back}${g}</svg>`;
+  }
+  // ================= 20 SCENES =================
+  function renderQ(dir = 0) {
+    const i = qAt(), q = QS[i];
+    $("prog").innerHTML = ORDER.map((ci, k) => `<i class="${k === pos ? "now" : ans[ci] ? "on" : ""}${k % 4 === 3 ? " cp" : ""}"></i>`).join("");
+    [$("q-scene"), $("q-opts")].forEach((el) => { el.classList.remove("qin", "qback"); if (dir) { void el.offsetWidth; el.classList.add(dir > 0 ? "qin" : "qback"); } });
+    $("q-no").textContent = pos + 1;
+    $("q-scene").textContent = q.scene; $("q-ask").textContent = q.lens.ask; $("q-hint").hidden = pos > 3;
+    $("q-tag").textContent = ROOM[q.id][0];
+    $("q-room").innerHTML = roomSVG(q.id);
+    $("q-ok").textContent = pos === ORDER.length - 1 ? "結果を見る" : "次へ";
+    $("q-prev").style.visibility = pos > 0 ? "visible" : "hidden";
+    const box = $("q-opts"); box.innerHTML = "";
+    (q.swap ? ["b", "a"] : ["a", "b"]).forEach((side) => {
+      const b = document.createElement("button"); b.className = "opt";
+      const t = document.createElement("span"); t.textContent = q[side]; b.appendChild(t);
+      b.setAttribute("aria-pressed", ans[i] === side ? "true" : "false");
+      b.onclick = () => {
+        ans[i] = side; box.classList.add("chosen"); box.querySelectorAll(".opt").forEach((o) => o.setAttribute("aria-pressed", o === b ? "true" : "false"));
+        clearTimeout(advTimer); const at = pos; advTimer = setTimeout(() => { if (screen === "s-quiz" && pos === at) $("q-ok").onclick(); }, 380);
+      };
+      box.appendChild(b);
+    });
+    box.classList.toggle("chosen", !!ans[i]);
+    $("q-ok").hidden = true; // 選ぶと自動で進むので、ボタンは出さない
+  }
+  let advTimer = null;
+  $("q-prev").onclick = () => { clearTimeout(advTimer); if (pos > 0) { pos--; renderQ(-1); } };
+  $("q-ok").onclick = () => {
+    clearTimeout(advTimer);
+    if (!ans[qAt()]) return;
+    if (pos < ORDER.length - 1) { pos++; renderQ(1); window.scrollTo(0, 0); if (pos % 4 === 0) checkpoint(pos / 4); }
+    else { computeBase(); adj = { t: false, s: false, w: false, n: false }; wish = { ...base }; focus = null; answeredAt = new Date().toISOString(); renderStyle(); show("s-style"); }
+  };
+  // ================= checkpoints（4場面ごとに、旅のスタンプ） =================
+  const CP = [
+    ["最初の地点を通過", "いい調子です。あと16の場面。"],
+    ["2つ目の地点を通過", "あと12の場面。迷ったら、先に浮かんだ方で。"],
+    ["折り返しを過ぎました", "あと8の場面。いつもの自分のままで。"],
+    ["最後の地点が見えてきました", "あと4の場面で、あなたの地図ができあがります。"],
+    ["20の場面を歩ききりました", "今のあなたの地図ができあがりました。"],
+  ];
+  const STAMP = ["A1", "C2", "D4", "B4", "D3"];
+  let cpTimer = null;
+  function checkpoint(n) {
+    $("cp-stamps").innerHTML = STAMP.map((c, k) => `<span class="stamp${k < n ? " got" : ""}${k === n - 1 ? " new" : ""}">${icon(c)}</span>`).join("");
+    $("cp-t").textContent = CP[n - 1][0]; $("cp-s").textContent = CP[n - 1][1];
+    $("cp-go").hidden = n !== 5; // 途中の地点は自動で進む。最後だけ自分で地図を開く
+    $("cp").hidden = false; clearTimeout(cpTimer); if (n !== 5) cpTimer = setTimeout(() => ($("cp").hidden = true), 1500);
+  }
+  $("cp-go").onclick = () => { clearTimeout(cpTimer); $("cp").hidden = true; };
+  $("cp").onclick = (e) => { if ($("cp-go").hidden) $("cp-go").onclick(); };
+  const beginQuiz = () => { ans = ans.map(() => null); focus = null; adj = { t: false, s: false, w: false, n: false }; pos = 0; QS.forEach((q) => (q.swap = Math.random() < 0.5)); fresh = false; sid = newId(); renderQ(); show("s-quiz"); };
+  const toQuiz = () => { if (fresh) beginQuiz(); else { renderQ(); show("s-quiz"); } };
+  const start = () => { fresh = true; rstep = 0; renderReady(); show("s-ready"); };
+  $("go").onclick = start; $("go2").onclick = start; $("ab-go").onclick = start;
+  $("go-about").onclick = () => { show("s-about"); armAbout(); };
+  // ---- about story ----
+  (function buildAbMap() {
+    const g = [], X0 = 117, Y0 = 34, S = 54;
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+      const now = r === 1 && c === 0, to = r === 3 && c === 2;
+      const fill = now ? "var(--g2)" : to ? "var(--or2)" : "color-mix(in srgb,var(--g2) 22%,transparent)";
+      g.push(`<rect class="fx zp" style="--d:${(0.35 + (r + c) * 0.07).toFixed(2)}s" x="${X0 + c * S}" y="${Y0 + r * S}" width="44" height="44" rx="11" fill="${fill}"/>`);
+    }
+    const nx = X0 + 22, ny = Y0 + S + 22, tx = X0 + 2 * S + 22, ty = Y0 + 3 * S + 22;
+    g.push(`<path class="ln" style="--d:1.5s;--l:240" d="M${nx} ${ny} C ${nx + 70} ${ny + 10}, ${tx - 40} ${ty - 70}, ${tx} ${ty}" fill="none" stroke="var(--or2)" stroke-width="3.5" stroke-linecap="round"/>`);
+    g.push(`<circle class="fx zp" style="--d:1.2s" cx="${nx}" cy="${ny}" r="7" fill="#fff"/><circle class="fx zp spark" style="--d:2.4s" cx="${tx}" cy="${ty}" r="8" fill="#fff"/>`);
+    g.push(`<text class="fx vs" style="--d:1.2s" x="${X0 - 12}" y="${ny + 5}" text-anchor="end" fill="var(--green)">今の選び方</text>`);
+    g.push(`<text class="fx vs" style="--d:2.4s" x="${X0 + 4 * S + 2}" y="${ty + 5}" fill="var(--orange)">増やしたい</text>`);
+    ["つかむ", "整える", "働きかける", "残す"].forEach((t, i) => {
+      const x = 21 + i * 102;
+      g.push(`<g class="fx" style="--d:${(2.7 + i * 0.12).toFixed(2)}s"><rect x="${x}" y="276" width="92" height="38" rx="19" fill="var(--bg)" stroke="var(--g2)" stroke-width="2"/><text class="vs" x="${x + 46}" y="300" text-anchor="middle" fill="var(--green)" style="font-size:14px">${t}</text></g>`);
+    });
+    $("ab-map").innerHTML = g.join("");
+    document.querySelectorAll("#s-about .ln").forEach((e) => { e.setAttribute("pathLength", "100"); e.style.setProperty("--l", "101"); });
+  })();
+  let abIO = null;
+  function armAbout() {
+    const tg = document.querySelectorAll("#s-about .ch .txt, #s-about .ch .viz"); tg.forEach((c) => c.classList.remove("on"));
+    if (abIO) abIO.disconnect();
+    abIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("on"); abIO.unobserve(e.target); } }), { threshold: 0.45 });
+    tg.forEach((c) => abIO.observe(c));
+  }
+  document.querySelectorAll("#s-about [data-go]").forEach((b) => (b.onclick = () => $(b.dataset.go).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })));
+  addEventListener("scroll", () => {
+    if (screen !== "s-about") return;
+    const h = document.documentElement.scrollHeight - innerHeight;
+    $("ab-prog").style.width = (h > 0 ? (scrollY / h) * 100 : 0) + "%";
+  }, { passive: true }); $("ab-back").onclick = () => show("s-intro");
+
+  // ================= READY（答える前に、3つだけ） =================
+  const READY = [
+    { icon: "pin", h: "「いつもの自分」で選ぶ", p: "こうありたい自分や、研修で習った正解ではなく、いつもの自分がついやっている方を選んでください。", tag: "憧れは、あとで別に描けます" },
+    { icon: "timer", h: "悩みすぎなくて大丈夫", p: "どちらもやる、と感じるのは自然です。それでも先に浮かんだ方を、1問10秒くらいで。" },
+    { icon: "scale", h: "正解はありません", p: "どちらの選び方も場づくりに必要です。結果は、自分の傾向を眺めるための地図です。" },
+  ];
+  const RICON = {
+    pin: ["M24 43 C24 43 10 29 10 19 A14 14 0 0 1 38 19 C38 29 24 43 24 43 Z", "M19 19 A5 5 0 1 1 29 19 A5 5 0 1 1 19 19 Z"],
+    timer: ["M9 27 A15 15 0 1 1 39 27 A15 15 0 1 1 9 27 Z", "M20 5 H28", "M24 5 V12", "M24 27 L30 21", "M37 13 L40 10"],
+    scale: ["M24 6 V42", "M16 42 H32", "M8 12 H40", "M8 12 L3 26 H13 Z", "M40 12 L35 26 H45 Z"],
+  };
+  let rstep = 0, fresh = true;
+  function renderReady() {
+    const r = READY[rstep], last = rstep === READY.length - 1;
+    $("rd-dots").innerHTML = READY.map((_, k) => `<i class="${k === rstep ? "now" : k < rstep ? "on" : ""}"></i>`).join("");
+    const c = $("rd-card");
+    c.innerHTML = `<span class="medal h"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${RICON[r.icon].map((d) => `<path d="${d}"/>`).join("")}</svg></span><p class="k">答える前に、3つだけ　${rstep + 1} / ${READY.length}</p><h2>${r.h}</h2><p>${r.p}</p>${r.tag ? `<span class="later">${r.tag}</span>` : ""}`;
+    c.classList.remove("in"); void c.offsetWidth; c.classList.add("in");
+    $("rd-next").textContent = last ? "20の場面に答える" : "次へ";
+  }
+  $("rd-next").onclick = () => { if (rstep < READY.length - 1) { rstep++; renderReady(); } else toQuiz(); };
+  $("rd-skip").onclick = toQuiz;
+  function computeBase() { base = {}; LENSES.forEach((l, li) => (base[l.key] = QS.filter((q, i) => q.li === li && ans[i] === "b").length * 20)); }
+
+  // ================= shared pieces =================
+  const POS = [0, 20, 40, 60, 80, 100];
+  const stops = () => POS.map((x) => `<span class="stop" style="left:${x}%"></span>`).join("");
+  const seg = (a, b) => `left:${Math.min(a, b)}%;width:${Math.abs(a - b)}%`;
+  function endsHTML(l, p, withPct) {
+    const nb = p / 20, sd = sideOfPct(p);
+    if (!withPct) return `<div class="ends"><div><b>${l.a}</b></div><div><b>${l.b}</b></div></div>`;
+    return `<div class="ends"><div class="${sd === "a" ? "on" : ""}"><b>${l.a}</b><small>5場面中${5 - nb}回（${100 - p}%）</small></div><div class="${sd === "b" ? "on" : ""}"><b>${l.b}</b><small>5場面中${nb}回（${p}%）</small></div></div>`;
+  }
+  function scenesHTML(li) {
+    const l = LENSES[li], major = sideOfPct(base[l.key]);
+    return `<ul class="scenes">${QS.map((q, i) => ({ q, i })).filter(({ q }) => q.li === li).map(({ q, i }) =>
+      `<li class="${ans[i] !== major ? "minor" : ""}"><span>${esc(q.scene)}</span><b class="s${ans[i]}">${esc(sideName(l, ans[i]))}</b></li>`).join("")}</ul>`;
+  }
+  function choiceChips(v) { return LENSES.map((l) => `<span class="chip">${l.name}：<b>${esc(sideName(l, v[l.key]))}</b></span>`).join(""); }
+  // ================= 憧れ = 本人の意図（測定ではない）。動かした方向を自然な言葉にする =================
+  const degOf = (steps) => (steps === 1 ? "少し" : steps === 2 ? "もっと" : "大きく");
+  function intentOf(l) {
+    const d = (wish[l.key] - startOf(l.key)) / 20;
+    if (!d) return null;
+    const to = d > 0 ? "b" : "a", deep = to === selfSides()[l.key], g = l.go[to];
+    return { l, to, deep, deg: degOf(Math.abs(d)), long: deep ? g[2] : g[0], short: deep ? g[3] : g[1], size: Math.abs(d) };
+  }
+  const sayOf = (l) => { const it = intentOf(l); return it ? `${it.deg}：${it.long}` : `今のまま（${sideName(l, selfSides()[l.key])}寄り）`; };
+  const sayHTML = (l) => { const it = intentOf(l); return it ? `<i>${it.deg}</i><span>${esc(it.long)}</span>` : `<span>${esc(sayOf(l))}</span>`; };
+  const movedLenses = () => LENSES.map(intentOf).filter(Boolean);
+  let focus = null; // 2本以上動かしたときに本人が選ぶ切り口（lens key）
+  function focusIntent() {
+    const m = movedLenses();
+    if (!m.length) return null;
+    if (m.length === 1) return m[0];
+    return m.find((it) => it.l.key === focus) || null;
+  }
+  // 結果の3パターン：A=タイプが変わった / B=同じタイプで動かした / C=動かしていない
+  function pattern() {
+    const bc = selfCode(), wc = codeOf(sides(wish)), m = movedLenses();
+    const fi = focusIntent() || [...m].sort((x, y) => y.size - x.size)[0] || null;
+    const P = bc !== wc ? "A" : m.length ? "B" : "C";
+    const c1 = P === "A" ? `${TYPES[wc][0]}に憧れる` : P === "B" ? fi.short : "今の自分から、次の場へ";
+    return { P, bc, wc, fi, c1, c2: TYPES[bc][0], text: c1 + TYPES[bc][0] };
+  }
+  const arrow = `<svg class="arrow" viewBox="0 0 80 20" aria-hidden="true"><path d="M4,10 H70 M62,3 L72,10 L62,17"/></svg>`;
+
+  // ================= STEP 2 現在地を捉える（20の場面の集計と、本人が選んだ現在地を分けて持つ） =================
+  let adj = { t: false, s: false, w: false, n: false }; // true = 本人が20の場面の多い側と逆を現在地に選んだ
+  const flip = (sd) => (sd === "a" ? "b" : "a");
+  const selfSides = () => Object.fromEntries(LENSES.map((l) => [l.key, adj[l.key] ? flip(sideOfPct(base[l.key])) : sideOfPct(base[l.key])]));
+  const selfCode = () => codeOf(selfSides());
+  const adjusted = () => LENSES.some((l) => adj[l.key]);
+  // 憧れのスライダーの起点。調整した切り口は、選んだ側のいちばん内側の目盛りから始める（％としては表示しない）
+  const startOf = (k) => (adj[k] ? (selfSides()[k] === "a" ? 40 : 60) : base[k]);
+  const resetWish = () => { wish = {}; LENSES.forEach((l) => (wish[l.key] = startOf(l.key))); focus = null; };
+  function renderStyle() {
+    $("b-rows").innerHTML = LENSES.map((l, li) => {
+      const major = sideOfPct(base[l.key]), minor = QS.filter((q, i) => q.li === li && ans[i] !== major).length;
+      return `<div class="row"><h3>${l.name}</h3>${endsHTML(l, base[l.key], true)}
+      <div class="track"><span class="rail"></span>${stops()}<span class="pin g" style="left:${base[l.key]}%"></span></div>
+      <details class="look"><summary>${minor ? `逆側を選んだ${minor}つの場面を振り返る` : "5つの場面を振り返る"}</summary>${scenesHTML(li)}<p class="note" style="margin-top:6px">${minor ? "太字は、多く選んだ側と逆を選んだ場面です。その場面では、何が違ったのでしょう？" : "5つの場面すべてで、同じ側を選んでいました。逆側を選びたくなるのは、どんな場面でしょう？"}</p></details></div>`;
+    }).join("");
+    const v = sides(base), code = codeOf(v);
+    $("b-type").innerHTML = `<span class="rays" aria-hidden="true"></span><p class="pre">あなたは……</p>${medal(code, "h")}<h2 class="tname">${esc(TYPES[code][0])}<small>${code}</small></h2><p class="tdesc">${esc(DESC[code][0])}</p><div class="chips">${choiceChips(v)}</div><button class="more" id="b-more">選び方の濃淡を見る<i>↓</i></button>`;
+    $("b-more").onclick = () => $("b-rows").closest(".sheet").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("b-adj").hidden = !adjusted();
+    if (adjusted()) renderAdjust();
+  }
+  function renderAdjust() {
+    $("b-arows").innerHTML = LENSES.map((l) => {
+      const nb = base[l.key] / 20, cur = selfSides()[l.key];
+      return `<div class="arow"><b>${l.name}</b><p class="note">20の場面では　${l.a} ${5 - nb}回・${l.b} ${nb}回</p>
+        <div class="seg2">${["a", "b"].map((sd) => `<button data-k="${l.key}" data-sd="${sd}" aria-pressed="${cur === sd}">${esc(sideName(l, sd))}寄り${sd === sideOfPct(base[l.key]) ? "<small>多かった側</small>" : "<small>&nbsp;</small>"}</button>`).join("")}</div></div>`;
+    }).join("");
+    $("b-arows").querySelectorAll(".seg2 button").forEach((bt) => (bt.onclick = () => { const k = bt.dataset.k; adj[k] = bt.dataset.sd !== sideOfPct(base[k]); renderAdjust(); }));
+    const sc = selfCode(), mc = codeOf(sides(base));
+    $("b-ares").innerHTML = `${medal(sc, "h")}<div><p class="note">あなたが選んだ現在地</p><b>${esc(TYPES[sc][0])}</b> <span class="note">${sc}</span><p class="note">${sc === mc ? "20の場面からのタイプと同じです" : `20の場面からのタイプは${esc(TYPES[mc][0])}（${mc}）`}</p></div>`;
+    const diffs = LENSES.filter((l) => adj[l.key]);
+    $("b-gap").hidden = !diffs.length;
+    $("b-gap").innerHTML = diffs.map((l) => { const m = sideOfPct(base[l.key]), n = m === "b" ? base[l.key] / 20 : 5 - base[l.key] / 20; return `「${l.name}」は、20の場面では${esc(sideName(l, m))}を5場面中${n}回選びましたが、普段の自分は${esc(sideName(l, flip(m)))}寄りだと感じています。`; }).join("<br>") + (diffs.length ? "<br>この違いはどんな場面で生まれるのかを考えると、自分の選び方がもっと見えてきます。" : "");
+  }
+  $("b-ok").onclick = () => { adj = { t: false, s: false, w: false, n: false }; resetWish(); renderWish(); show("s-wish"); };
+  $("b-adjust").onclick = () => { $("b-adj").hidden = false; renderAdjust(); $("b-adj").scrollIntoView({ behavior: "smooth", block: "start" }); };
+  $("b-adj-reset").onclick = () => { adj = { t: false, s: false, w: false, n: false }; renderAdjust(); };
+  $("b-adj-go").onclick = () => { resetWish(); renderWish(); show("s-wish"); };
+
+  // ================= MY ASPIRATION =================
+  function renderWish() {
+    $("w-duo").innerHTML = `${medal(selfCode(), "h")}${arrow}<span class="medal q">？</span>`;
+    $("w-rows").innerHTML = LENSES.map((l) => `<div class="row"><h3>${l.name}</h3>${endsHTML(l, base[l.key], false)}
+      <div class="track"><span class="rail"></span>${stops()}<span class="seg" id="sg-${l.key}"></span>${adj[l.key] ? `<span class="pin m" style="left:${base[l.key]}%" title="20の場面の集計"></span>` : ""}<span class="pin g sm" style="left:${startOf(l.key)}%"></span>
+        <input type="range" min="0" max="100" step="20" value="${wish[l.key]}" id="sl-${l.key}" aria-label="${l.name}の憧れ：左が${l.a}、右が${l.b}"></div>
+      ${adj[l.key] ? `<p class="note">緑の点は、自分で選んだ現在地（${esc(sideName(l, selfSides()[l.key]))}寄り）。白い輪は20の場面の集計です。</p>` : ""}<p class="say" id="say-${l.key}" aria-live="polite"></p></div>`).join("");
+    const fresh = !movedLenses().length;
+    LENSES.forEach((l) => { const sl = $("sl-" + l.key); if (fresh) sl.classList.add("invite"); sl.oninput = (e) => { wish[l.key] = +e.target.value; document.querySelectorAll("#w-rows input.invite").forEach((x) => x.classList.remove("invite")); updateWish(); }; });
+    updateWish();
+  }
+  function updateWish() {
+    LENSES.forEach((l) => {
+      $("sg-" + l.key).setAttribute("style", seg(startOf(l.key), wish[l.key]));
+      const el = $("say-" + l.key); el.innerHTML = sayHTML(l); el.className = "say" + (wish[l.key] === startOf(l.key) ? " none" : "");
+    });
+    const m = movedLenses(), box = $("w-focus");
+    box.hidden = m.length < 2; box.classList.remove("need");
+    if (m.length >= 2) {
+      if (!m.some((it) => it.l.key === focus)) focus = null;
+      $("w-focus-opts").innerHTML = m.map((it) => `<label><input type="radio" name="focus" value="${it.l.key}"${it.l.key === focus ? " checked" : ""}><span>${esc(it.long)}<small>${it.l.name}｜${it.deg}</small></span></label>`).join("");
+      box.querySelectorAll("input").forEach((r) => (r.onchange = () => { focus = r.value; box.classList.remove("need"); }));
+    }
+  }
+  $("w-go").onclick = () => {
+    if (movedLenses().length >= 2 && !focusIntent()) { const box = $("w-focus"); box.classList.add("need"); box.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    renderResult(); show("s-result"); remember(); submit();
+  };
+
+  // ================= RESULT =================
+  let selected = null;
+  function changeText(l) {
+    const b = startOf(l.key), w = wish[l.key], bs = selfSides()[l.key], ws = sideOfPct(w);
+    if (b === w) return [`${sideName(l, bs)}寄りのまま`, false];
+    if (bs !== ws) return [`${sideName(l, bs)}寄りから、${sideName(l, ws)}寄りへ`, true];
+    const toward = w > b ? "b" : "a";
+    return toward === bs ? [`${sideName(l, bs)}寄りを、さらに深める`, true] : [`${sideName(l, bs)}寄りのまま、${sideName(l, toward)}にも近づく`, true];
+  }
+  function renderResult() {
+    const bv = selfSides(), wv = sides(wish), pt = pattern(), { bc, wc, P, fi } = pt;
+    document.querySelectorAll("#s-result .pop").forEach((e) => { e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; });
+    // 第1層：楽しむ（素が主役）
+    const side = P === "A" ? `<div class="side">${medal(wc, "w")}<small>憧れ　${esc(TYPES[wc][0])}</small></div>`
+      : P === "B" ? `<div class="side"><span class="medal plus"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12 V36 M12 24 H36"/></svg></span><small>「${esc(fi.l.name)}」を${fi.deep ? "深める" : "広げる"}</small></div>` : "";
+    $("r-duo").innerHTML = `<div class="medal-wrap">${medal(bc, "h main")}</div>${side}`;
+    $("r-catch").innerHTML = `<span class="c1">${esc(pt.c1)}</span><span class="c2">${esc(pt.c2)}</span>`;
+    $("r-persona").innerHTML = `<b>${esc(DESC[bc][0])}</b><span>現在地 ${bc}（${adjusted() ? "自分で調整" : "20の場面から"}）：${esc(TYPES[bc][1])}</span>`;
+    const fl = $("r-focus"); fl.hidden = P === "C";
+    if (P === "A") fl.innerHTML = `<span>特に意識したい関わり方</span><b>${esc(fi.long)}</b>`;
+    if (P === "B") fl.innerHTML = `<span>「${esc(fi.l.name)}」で、${fi.deg}</span><b>${esc(fi.long)}</b><span>タイプの名前は同じでも、関わり方を見直すことができます。</span>`;
+    $("r-code").textContent = encode();
+    $("r-shot").hidden = true; $("r-status").textContent = ""; $("r-status").className = "status";
+    // 第2層：理解する（素と憧れのグラデーション）
+    $("r-rows").innerHTML = LENSES.map((l) => `<div class="row"><h3>${l.name}</h3>${endsHTML(l, base[l.key], true)}
+      <div class="track"><span class="rail"></span>${stops()}<span class="seg" style="${seg(startOf(l.key), wish[l.key])}"></span>${adj[l.key] ? `<span class="pin m" style="left:${base[l.key]}%"></span>` : ""}<span class="pin g" style="left:${startOf(l.key)}%"></span>${wish[l.key] !== startOf(l.key) ? `<span class="pin o" style="left:${wish[l.key]}%"></span>` : ""}</div>
+      ${adj[l.key] ? `<p class="note">現在地は自分で${esc(sideName(l, bv[l.key]))}寄りに調整（白い輪が20の場面の集計）</p>` : ""}<p class="say${wish[l.key] === startOf(l.key) ? " none" : ""}">${sayHTML(l)}</p></div>`).join("");
+    $("r-changes").innerHTML = LENSES.map((l) => { const [t, mv] = changeText(l); return `<li><b>${l.name}</b><span class="${mv ? "mv" : ""}">${esc(t)}</span></li>`; }).join("");
+    $("r-same").hidden = P === "A";
+    $("r-same").textContent = P === "B" ? "タイプの名前は同じでも、切り口ごとに意識したい方向を選べます。" : "今回は、4本とも現在地のままです。今の関わり方を手がかりに、次の場での選択を考えてみましょう。";
+    const oc = codeOf(Object.fromEntries(Object.entries(bv).map(([k, x]) => [k, x === "a" ? "b" : "a"])));
+    const blk = (cls, h, t) => `<div class="db ${cls}"><h4>${h}</h4><p>${esc(t)}</p></div>`;
+    const D = DESC[bc], E = DESC[wc];
+    $("r-desc").innerHTML = `<section class="desc"><div class="dhead">${medal(bc, "t")}<div><p class="kicker">今のタイプ　${esc(TYPES[bc][0])}って、どんな人？</p><h2>${esc(D[0])}</h2></div></div>
+      <div class="dgrid">${blk("f", "どんな特徴か", D[1])}${blk("p", "研修で出やすい強み", D[2])}${blk("n", "研修で起きやすいつまずき", D[3])}${blk("o", "研修以外の仕事の場では", D[4])}${blk("h", "仕事を離れると<small>家庭・友人・地域の場で</small>", D[5])}</div>
+      <div class="dopp">${medal(oc, "t", false)}<p><b>まったく逆のタイプは、${esc(TYPES[oc][0])}</b>　4つの選択がすべて逆のタイプです。このタイプの人には、同じ場面で何が見えているのでしょう。</p></div></section>`
+      + (P !== "A" ? "" : `<section class="desc w"><div class="dhead">${medal(wc, "w")}<div><p class="kicker o">取り入れたい関わり方　${esc(TYPES[wc][0])}</p><h2>${esc(E[0])}</h2></div></div>
+      <div class="dgrid">${blk("f", "どんな特徴か", E[1])}${blk("p", "研修で出やすい強み", E[2])}</div></section>`);
+    // 第3層：探る（スマホでは畳む）
+    const wide = matchMedia("(min-width: 760px)").matches;
+    $("f-map").open = wide; $("f-ans").open = false; $("f-hint").open = wide;
+    selected = P === "A" ? wc : bc; drawMap();
+    $("r-answers").innerHTML = LENSES.map((l, li) => `<div class="row"><h3 style="font-size:17px">${l.name}　<span class="note">${l.a} ${5 - base[l.key] / 20}回・${l.b} ${base[l.key] / 20}回（5場面中）</span></h3>${scenesHTML(li)}</div>`).join("");
+    const hints = LENSES.filter((l) => wish[l.key] !== startOf(l.key)).map((l) => { const to = wish[l.key] > startOf(l.key) ? "b" : "a"; return `<li><b>${l.name}｜${esc(sideName(l, to))}</b><p>${esc(l.hint[to])}</p></li>`; });
+    $("r-hints").innerHTML = hints.length ? hints.join("") : LENSES.map((l) => `<li><b>${l.name}｜${esc(sideName(l, bv[l.key]))}</b><p>${esc(l.hint[bv[l.key]])}（今の関わり方を振り返るヒント）</p></li>`).join("");
+  }
+  function drawMap() {
+    const bc = selfCode(), wc = codeOf(sides(wish)), el = $("r-map");
+    el.innerHTML = `<div class="hd"></div>` + COLS.map(([s, w]) => `<div class="hd">${L.s[s]}<br>${L.w[w]}</div>`).join("");
+    ROWS.forEach(([t, n], ri) => {
+      el.insertAdjacentHTML("beforeend", `<div class="hd rh">${L.t[t]}<br>${L.n[n]}</div>`);
+      COLS.forEach((_, ci) => {
+        const x = ALL.find((a) => a.ri === ri && a.ci === ci);
+        const d = document.createElement("button");
+        d.className = "cell" + (x.code === bc ? " h" : "") + (x.code === wc ? " w" : "") + (x.code === selected ? " sel" : "");
+        d.dataset.c = x.code; d.innerHTML = icon(x.code) + `<span class="n"></span>`; d.querySelector(".n").textContent = TYPES[x.code][0];
+        d.setAttribute("aria-label", `${x.code} ${TYPES[x.code][0]}`);
+        d.style.setProperty("--k", ri * 4 + ci);
+        d.onclick = () => { selected = x.code; el.classList.remove("invite"); drawMap(); const dt = $("r-detail"); dt.classList.remove("pop"); void dt.offsetWidth; dt.classList.add("pop"); };
+        el.appendChild(d);
+      });
+    });
+    const x = BYCODE[selected];
+    const tone = x.code === wc ? "w" : x.code === bc ? "h" : "t";
+    $("r-detail").innerHTML = `${medal(x.code, tone === "h" ? "t" : tone)}<div><h3>${esc(TYPES[x.code][0])} <span class="note">${x.code}</span>${x.code === bc ? '<span class="tag h">今</span>' : ""}${x.code === wc ? '<span class="tag w">憧れ</span>' : ""}</h3><p>${esc(TYPES[x.code][1])}</p><div class="chips" style="margin-top:8px">${choiceChips(x.v)}</div></div>`;
+  }
+
+  // ================= 改行位置：見出し・ボタンは文節の切れ目でだけ折り返す =================
+  // ひらがな・句読点のあとに漢字・カタカナ・かぎかっこ・数字が来る位置に <wbr> を入れ、keep-all で語の途中の改行を止める。
+  const PH_SEL = "h1,h2,h3,.qscene,.tq,.hero .q,.btn,.cp-t,.catch span,.catch b";
+  const isHira = (c) => /[\u3041-\u309F]/.test(c), isPunc = (c) => /[、。！？」』）]/.test(c), isHead = (c) => /[\u4E00-\u9FFF\u30A0-\u30FF「『（0-9A-Za-z]/.test(c);
+  function phraseNode(t) {
+    const s = t.data; if (s.length < 4) return;
+    const cut = []; for (let i = 1; i < s.length; i++) { const a = s[i - 1], b = s[i]; if (isPunc(a) && !isPunc(b)) cut.push(i);
+      else if (isHira(a) && isHead(b)) { let j = i - 1; while (j > 0 && isHira(s[j - 1])) j--; const okuri = i - j === 1 && j > 0 && !"のがをにはでともへや".includes(s[j]) && /[\u4E00-\u9FFF]/.test(s[j - 1]) && /[\u4E00-\u9FFF]/.test(b) && b !== "人"; if (!okuri) cut.push(i); } }
+    if (!cut.length) return;
+    const f = document.createDocumentFragment(); let st = 0;
+    cut.forEach((i) => { f.appendChild(document.createTextNode(s.slice(st, i))); f.appendChild(document.createElement("wbr")); st = i; });
+    f.appendChild(document.createTextNode(s.slice(st))); t.parentNode.replaceChild(f, t);
+  }
+  function phraseAll() {
+    document.querySelectorAll(".catch .c2").forEach((e) => e.style.setProperty("--len", e.textContent.trim().length));
+    document.querySelectorAll(PH_SEL).forEach((el) => {
+      if (el.dataset.ph === el.textContent) return;
+      el.classList.add("ph");
+      const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), ns = []; let n; while ((n = tw.nextNode())) ns.push(n);
+      ns.forEach(phraseNode); el.dataset.ph = el.textContent;
+    });
+  }
+  let phT = 0; new MutationObserver(() => { cancelAnimationFrame(phT); phT = requestAnimationFrame(phraseAll); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  phraseAll();
+  $("r-rewish").onclick = () => { renderWish(); show("s-wish"); };
+  $("f-map").addEventListener("toggle", (e) => { const mp = $("r-map"); if (!e.target.open) return; mp.classList.remove("invite"); void mp.offsetWidth; mp.classList.add("invite"); setTimeout(() => mp.classList.remove("invite"), 1700); });
+
+  // ================= result code / this-device memory =================
+  const ALPH = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+  function encode() {
+    let n = 0; ans.forEach((a, i) => { if (a === "b") n += 2 ** i; });
+    let s = ""; for (let k = 0; k < 4; k++) { s = ALPH[n % 32] + s; n = Math.floor(n / 32); }
+    const fk = movedLenses().length >= 2 && focusIntent() ? focus : null;
+    const mask = LENSES.reduce((m, l, i) => m + (adj[l.key] ? 2 ** i : 0), 0);
+    return s + "-" + LENSES.map((l) => (l.key === fk ? "ABCDEF"[wish[l.key] / 20] : wish[l.key] / 20)).join("") + (mask ? "-" + ALPH[mask] : "");
+  }
+  function decode(code) {
+    const m = String(code).toUpperCase().replace(/[^0-9A-Z]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1");
+    if (m.length !== 8 && m.length !== 9) return false;
+    const mask = m.length === 9 ? ALPH.indexOf(m[8]) : 0; if (mask < 0 || mask > 15) return false;
+    let n = 0; for (const ch of m.slice(0, 4)) { const v = ALPH.indexOf(ch); if (v < 0) return false; n = n * 32 + v; }
+    let fk = null;
+    const w = m.slice(4, 8).split("").map((ch, i) => { const k = "ABCDEF".indexOf(ch); if (k >= 0) { fk = LENSES[i].key; return k; } return Number(ch); });
+    if (w.some((x) => !(x >= 0 && x <= 5))) return false;
+    focus = fk; LENSES.forEach((l, i) => (adj[l.key] = !!(mask & (2 ** i))));
+    ans = QS.map((_, i) => (Math.floor(n / 2 ** i) % 2 ? "b" : "a"));
+    computeBase(); wish = {}; LENSES.forEach((l, i) => (wish[l.key] = w[i] * 20));
+    sid = null; // 結果コードや前回の結果から開いた結果は送らない
+    return true;
+  }
+  const LS = "lfsm3.last";
+  function remember() { try { localStorage.setItem(LS, JSON.stringify({ at: new Date().toISOString(), record: record() })); } catch (e) {} }
+  // ---- send to the organizer's server (save.php next to this file) ----
+  const SAVE_URL = "save.php", DEVICE_LS = "lfsm3.device", RETRY_MS = [2000, 6000];
+  const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+  let sid = null; // 回答1回ごとのID。beginQuizで作り、decodeで消す
+  function deviceId() {
+    try {
+      let d = localStorage.getItem(DEVICE_LS);
+      if (!/^[0-9a-f]{32}$/.test(d || "")) { d = newId(); localStorage.setItem(DEVICE_LS, d); }
+      return d;
+    } catch (e) { return null; }
+  }
+  function submit() {
+    if (!sid || (location.protocol !== "http:" && location.protocol !== "https:")) return;
+    const body = JSON.stringify({ id: sid, device: deviceId(), ...record() });
+    const send = (k) => fetch(SAVE_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true })
+      .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); })
+      .catch((e) => { if (k < RETRY_MS.length) setTimeout(() => send(k + 1), RETRY_MS[k]); else console.warn("LFスタイルマップ: 回答を送れませんでした", e); });
+    send(0);
+  }
+  function refreshLast() {
+    let last = null; try { last = JSON.parse(localStorage.getItem(LS) || "null"); } catch (e) {}
+    const b = $("open-last"); b.hidden = !(last && last.record);
+    if (!b.hidden) { const d = new Date(last.at); b.textContent = `この端末の前回の結果を見る（${d.getMonth() + 1}/${d.getDate()}）`; b.onclick = () => { if (decode(last.record.resultCode)) { renderResult(); show("s-result"); } }; }
+  }
+  $("code-go").onclick = () => { const ok = decode($("code-in").value); $("code-err").hidden = ok; if (ok) { renderResult(); show("s-result"); remember(); } };
+
+  // ================= take-home: text =================
+  function resultText() {
+    const pt = pattern(), { bc, wc, P, fi } = pt, d = new Date();
+    const out = [`LFスタイルマップの結果　${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`, P === "C" ? `「${pt.c1}」${pt.c2}` : `「${pt.text}」`,
+      `現在地（${adjusted() ? "自分で調整" : "20の場面から"}）：${bc} ${TYPES[bc][0]}　${DESC[bc][0]}`];
+    if (adjusted()) out.push(`20の場面の集計からのタイプ：${codeOf(sides(base))} ${TYPES[codeOf(sides(base))][0]}`);
+    if (P === "A") out.push(`取り入れたい関わり方：${wc} ${TYPES[wc][0]}`);
+    if (fi && P !== "C") out.push(`特に意識したい関わり方：${fi.long}`);
+    out.push(`結果コード：${encode()}`, "");
+    LENSES.forEach((l, li) => {
+      const nb = base[l.key] / 20;
+      out.push(`【${l.name}】20の場面：${l.a} ${5 - nb}回／${l.b} ${nb}回${adj[l.key] ? `　現在地：自分で${sideName(l, selfSides()[l.key])}寄りに調整` : ""}　これから：${sayOf(l)}`);
+      QS.forEach((q, i) => { if (q.li === li) out.push(`・${q.scene}：${sideName(l, ans[i])}`); });
+    });
+    out.push("", "※学術的に検証された診断ではなく、振り返りのための道具です。現在地は今回の回答や自己調整をもとにした位置、憧れは自分で選んだこれからの方向です。");
+    return out.join("\n");
+  }
+  async function copyResult(st) {
+    const t = resultText();
+    const ok = (m) => { st.className = "status ok"; st.textContent = m; };
+    try { await navigator.clipboard.writeText(t); ok("コピーしました。メモやメールに貼り付けて残せます。"); return; } catch (e) {}
+    try { const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); const r = document.execCommand("copy"); ta.remove(); if (r) { ok("コピーしました。メモやメールに貼り付けて残せます。"); return; } } catch (e) {}
+    st.className = "status ng"; st.textContent = "この画面ではコピーできませんでした。結果コードを控えるか、PDFで保存してください。";
+  }
+  $("r-copy").onclick = () => copyResult($("r-status"));
+  $("w4-copy").onclick = () => copyResult($("w4-status"));
+
+  // ================= take-home: image (light palette, fixed) =================
+  const C = { bg: "#FFFFFF", field: "#0E4D3F", onf2: "#BFDCD2", ink: "#13221E", sub: "#53625D", line: "#DCE5E1", green: "#0F7D61", g2: "#169E78", tint: "#E8F5F0", orange: "#C45D21", otint: "#FDEEE5", peach: "#F5A26A", or2: "#E8833F" };
+  const FD = '"Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif', FB = '"BIZ UDPGothic", "Hiragino Sans", sans-serif', FL = 'Inter, "Helvetica Neue", Arial, sans-serif';
+  function wrapText(ctx, text, x, y, maxW, lh, maxLines) {
+    let line = "", n = 0;
+    for (const ch of text) {
+      if (ctx.measureText(line + ch).width > maxW && line) { if (++n === maxLines) { ctx.fillText(line.slice(0, -1) + "…", x, y); return y + lh; } ctx.fillText(line, x, y); y += lh; line = ch; }
+      else line += ch;
+    }
+    if (line) { ctx.fillText(line, x, y); y += lh; }
+    return y;
+  }
+  function rrect(ctx, x, y, w, h, r, fill) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); }
+  function drawCrest(ctx, v, x, y, size, color) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(size / 100, size / 100); ctx.fillStyle = color;
+    Object.keys(QUAD).forEach((k) => { if (v[k] === "a") ctx.fill(new Path2D(QUAD[k].a)); else { ctx.beginPath(); ctx.roundRect(QUAD[k].b[0], QUAD[k].b[1], 46, 46, 7); ctx.fill(); } });
+    ctx.restore();
+  }
+  function drawIcon(ctx, code, x, y, size, color) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(size / 48, size / 48);
+    ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ICONS[code].forEach((d) => ctx.stroke(new Path2D(d)));
+    ctx.restore();
+  }
+  // medal: rounded tile with the icon, and the crest as a small seal at the lower right
+  function drawMedal(ctx, code, x, y, s, bg, fg, sealBg, sealFg, ring) {
+    rrect(ctx, x, y, s, s, s * 0.3, bg);
+    drawIcon(ctx, code, x + s * 0.2, y + s * 0.2, s * 0.6, fg);
+    const r = s * 0.18, cx = x + s * 0.89, cy = y + s * 0.89;
+    ctx.fillStyle = ring; ctx.beginPath(); ctx.arc(cx, cy, r + 6, 0, 7); ctx.fill();
+    ctx.fillStyle = sealBg; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill();
+    drawCrest(ctx, BYCODE[code].v, cx - r * 0.6, cy - r * 0.6, r * 1.2, sealFg);
+  }
+  function fitFont(ctx, text, weight, size, fam, maxW, min = 18) {
+    let z = size; ctx.font = `${weight} ${z}px ${fam}`;
+    while (ctx.measureText(text).width > maxW && z > min) { z -= 2; ctx.font = `${weight} ${z}px ${fam}`; }
+    return z;
+  }
+  // logo B on the field: 16 tiles, route from 素 to 憧れ, three-line wordmark
+  function drawLogoB(ctx, x, y, k) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
+    const S = 88, G = 12, O = 20, ctr = (r, c) => [O + c * (S + G) + S / 2, O + r * (S + G) + S / 2];
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) rrect(ctx, O + c * (S + G), O + r * (S + G), S, S, 16, r === 1 && c === 0 ? "#fff" : r === 3 && c === 2 ? C.or2 : "rgba(255,255,255,.14)");
+    const [x1, y1] = ctr(1, 0), [x2, y2] = ctr(3, 2);
+    ctx.strokeStyle = "#9FD9C6"; ctx.lineWidth = 7; ctx.lineCap = "round"; ctx.setLineDash([0.1, 16]);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(x1 + 150, y1 + 10, x2, y2); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = C.field; ctx.beginPath(); ctx.arc(x1, y1, 14, 0, 7); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x2, y2, 14, 0, 7); ctx.fill();
+    ctx.font = `600 118px ${FL}`; ["Learning", "Facilitation", "Journey"].forEach((t, i) => ctx.fillText(t, 440, 130 + i * 130));
+    ctx.restore();
+  }
+  async function drawImage() {
+    try { await Promise.all([document.fonts.load(`900 40px ${FD}`), document.fonts.load(`700 40px ${FD}`), document.fonts.load(`400 24px ${FB}`), document.fonts.load(`700 24px ${FB}`), document.fonts.load(`600 40px ${FL}`)]); } catch (e) {}
+    const cv = $("cv"), ctx = cv.getContext("2d"), SC = 2, W = 1080, H = 1720, X = 72, IW = W - X * 2;
+    cv.width = W * SC; cv.height = H * SC; ctx.setTransform(SC, 0, 0, SC, 0, 0); // PDFの印刷に耐えるよう2倍で描く
+    const pt = pattern(), { bc, wc, P, fi } = pt;
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = C.field; ctx.fillRect(0, 0, W, 800);
+    drawLogoB(ctx, X - 4, 44, 0.22);
+    const d = new Date(); ctx.textAlign = "right"; ctx.fillStyle = C.onf2; ctx.font = `700 24px ${FD}`; ctx.fillText("LFスタイルマップ", X + IW, 76);
+    ctx.font = `400 22px ${FB}`; ctx.fillText(`${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`, X + IW, 112); ctx.textAlign = "left";
+    // medals: 素 is the large one, 憧れ (or the widened lens) is small to the side
+    const ms = 220, sm = 104, my = 176, mx = P === "C" ? W / 2 - ms / 2 : W / 2 - ms / 2 - 40;
+    drawMedal(ctx, bc, mx, my, ms, "#fff", C.green, C.g2, "#fff", C.field);
+    const sx = mx + ms + 44, sy = my + ms - sm;
+    if (P === "A") drawMedal(ctx, wc, sx, sy, sm, C.or2, "#fff", "#fff", C.orange, C.field);
+    if (P === "B") { ctx.strokeStyle = C.peach; ctx.lineWidth = 4; ctx.setLineDash([10, 8]); ctx.beginPath(); ctx.roundRect(sx, sy, sm, sm, sm * 0.3); ctx.stroke(); ctx.setLineDash([]); ctx.lineCap = "round"; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(sx + sm / 2, sy + 28); ctx.lineTo(sx + sm / 2, sy + sm - 28); ctx.moveTo(sx + 28, sy + sm / 2); ctx.lineTo(sx + sm - 28, sy + sm / 2); ctx.stroke(); }
+    if (P !== "C") { ctx.fillStyle = C.peach; ctx.font = `700 21px ${FD}`; ctx.textAlign = "center"; ctx.fillText(P === "A" ? `憧れ　${TYPES[wc][0]}` : `「${fi.l.name}」を${fi.deep ? "深める" : "広げる"}`, sx + sm / 2, sy + sm + 34); ctx.textAlign = "left"; }
+    // catchphrase: small white line + large 素 type name; both shrink to fit
+    ctx.textAlign = "center";
+    fitFont(ctx, pt.c1, 700, 44, FD, IW); ctx.fillStyle = "#fff"; ctx.fillText(pt.c1, W / 2, 500);
+    fitFont(ctx, pt.c2, 900, 116, FD, IW); ctx.fillStyle = C.peach; ctx.fillText(pt.c2, W / 2, 618);
+    fitFont(ctx, DESC[bc][0], 700, 32, FD, IW); ctx.fillStyle = "#fff"; ctx.fillText(DESC[bc][0], W / 2, 676);
+    if (P !== "C" && fi) {
+      const t = `特に意識したい関わり方：${fi.long}`; ctx.font = `400 24px ${FB}`; ctx.fillStyle = "#CFEBDD";
+      if (ctx.measureText(t).width <= IW) ctx.fillText(t, W / 2, 736);
+      else { ctx.textAlign = "left"; const w0 = Math.min(IW, ctx.measureText(t).width / 2 + 40); wrapText(ctx, t, W / 2 - w0 / 2, 726, w0, 34, 2); }
+    } else if (P === "A") { ctx.font = `400 24px ${FB}`; ctx.fillStyle = "#CFEBDD"; ctx.fillText(`${TYPES[wc][0]}の関わり方へ、選び方を広げる`, W / 2, 736); }
+    else { ctx.font = `400 24px ${FB}`; ctx.fillStyle = "#CFEBDD"; ctx.fillText(TYPES[bc][1], W / 2, 736); }
+    ctx.textAlign = "left";
+    // four gradients: green = 素 (from 20 scenes), orange = 憧れ (own intent)
+    ctx.fillStyle = C.ink; ctx.font = `700 30px ${FD}`; ctx.fillText("今の自分と、これからの変化", X, 862);
+    ctx.font = `400 20px ${FB}`; ctx.fillStyle = C.sub; ctx.textAlign = "right"; ctx.fillText("● 今の自分（現在地）　● 憧れ（自分で決めた方向）", X + IW, 860); ctx.textAlign = "left";
+    ctx.fillStyle = C.green; ctx.fillText("●", X + IW - ctx.measureText("● 今の自分（現在地）　● 憧れ（自分で決めた方向）").width, 860);
+    ctx.fillStyle = C.or2; ctx.fillText("●", X + IW - ctx.measureText("● 憧れ（自分で決めた方向）").width, 860);
+    if (adjusted()) { ctx.fillStyle = C.sub; ctx.font = `400 17px ${FB}`; ctx.fillText("回数は20の場面の集計。白い輪は集計の位置、緑は自分で選んだ現在地です。", X, 890); }
+    LENSES.forEach((l, li) => {
+      const y0 = 908 + li * 168, rx = X + 22, rw = IW - 44, nb = base[l.key] / 20;
+      ctx.fillStyle = C.ink; ctx.font = `700 26px ${FD}`; ctx.fillText(l.name, X, y0 + 26);
+      ctx.font = `700 21px ${FB}`; ctx.fillStyle = C.sub; ctx.fillText(`${l.a}  5場面中${5 - nb}回`, X, y0 + 62);
+      ctx.textAlign = "right"; ctx.fillText(`5場面中${nb}回  ${l.b}`, X + IW, y0 + 62); ctx.textAlign = "left";
+      const ry = y0 + 96; ctx.fillStyle = C.line; ctx.fillRect(rx, ry - 3, rw, 6);
+      POS.forEach((p) => { ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(rx + (rw * p) / 100, ry, 9, 0, 7); ctx.fill(); ctx.strokeStyle = C.line; ctx.lineWidth = 3; ctx.stroke(); });
+      const bx = rx + (rw * startOf(l.key)) / 100, wx = rx + (rw * wish[l.key]) / 100, mx0 = rx + (rw * base[l.key]) / 100;
+      if (adj[l.key]) { ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(mx0, ry, 14, 0, 7); ctx.fill(); ctx.strokeStyle = C.sub; ctx.lineWidth = 4; ctx.stroke(); }
+      if (wx !== bx) { ctx.fillStyle = "rgba(232,131,63,.55)"; ctx.fillRect(Math.min(bx, wx), ry - 4, Math.abs(wx - bx), 8); }
+      const dot = (x, c) => { ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x, ry, 19, 0, 7); ctx.fill(); ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, ry, 14, 0, 7); ctx.fill(); };
+      dot(bx, C.green); if (wx !== bx) dot(wx, C.or2);
+      const say = (adj[l.key] ? `（現在地は自分で${sideName(l, selfSides()[l.key])}寄りに調整）` : "") + sayOf(l); fitFont(ctx, say, 700, 22, FD, IW); ctx.fillStyle = wx !== bx ? C.orange : C.sub; ctx.fillText(say, X, ry + 50);
+    });
+    ctx.fillStyle = C.sub; ctx.font = `400 22px ${FB}`; ctx.fillText("結果コード", X, 1612);
+    ctx.fillStyle = C.green; ctx.font = `900 40px ${FD}`; ctx.fillText(encode(), X + 132, 1616);
+    ctx.fillStyle = C.sub; ctx.font = `400 19px ${FB}`;
+    wrapText(ctx, "学術的に検証された診断ではなく、振り返りのための道具です。16タイプは比喩で、能力や性格の判定ではありません。緑は今の自分（現在地）、オレンジは自分で決めたこれからの変化の方向です。", X, 1662, IW, 30, 2);
+    return cv;
+  }
+  // 結果画像をJPEGとして埋め込んだ、A4縦1枚のPDFを組み立てる（外部ライブラリなし）
+  function pdfFromCanvas(cv) {
+    const bin = atob(cv.toDataURL("image/jpeg", 0.9).split(",")[1]), jpg = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) jpg[i] = bin.charCodeAt(i);
+    const PW = 595.28, PH = 841.89, M = 28, k = Math.min((PW - M * 2) / cv.width, (PH - M * 2) / cv.height);
+    const iw = +(cv.width * k).toFixed(2), ih = +(cv.height * k).toFixed(2), ix = +((PW - iw) / 2).toFixed(2), iy = +((PH - ih) / 2).toFixed(2);
+    const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+    const put = (x) => { const u = typeof x === "string" ? enc.encode(x) : x; parts.push(u); len += u.length; };
+    const content = `q ${iw} 0 0 ${ih} ${ix} ${iy} cm /Im1 Do Q`;
+    put("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+    const obj = (n, body) => { offs[n] = len; put(`${n} 0 obj\n`); body(); put("\nendobj\n"); };
+    obj(1, () => put("<< /Type /Catalog /Pages 2 0 R >>"));
+    obj(2, () => put("<< /Type /Pages /Kids [3 0 R] /Count 1 >>"));
+    obj(3, () => put(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>`));
+    obj(4, () => { put(`<< /Type /XObject /Subtype /Image /Width ${cv.width} /Height ${cv.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`); put(jpg); put("\nendstream"); });
+    obj(5, () => put(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`));
+    const xref = len;
+    put(`xref\n0 6\n0000000000 65535 f \n${[1, 2, 3, 4, 5].map((n) => String(offs[n]).padStart(10, "0") + " 00000 n \n").join("")}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+    return new Blob(parts, { type: "application/pdf" });
+  }
+  async function saveImage(st, shot) {
+    st.className = "status"; st.textContent = "PDFをつくっています…";
+    const cv = await drawImage();
+    shot.src = cv.toDataURL("image/png"); shot.hidden = false;
+    const blob = pdfFromCanvas(cv), name = `LFSM_${encode()}.pdf`;
+    const fb = "保存できなかった場合は、表示された画像を長押し（右クリック）して保存してください。";
+    try {
+      const dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null;
+      if (dl) { await dl.save({ filename: name, data: blob }); st.className = "status ok"; st.textContent = "PDFを保存しました。" + fb; return; }
+    } catch (e) { st.textContent = fb; return; }
+    try { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); st.className = "status ok"; st.textContent = "PDFを保存しました。" + fb; }
+    catch (e) { st.textContent = fb; }
+  }
+  $("r-img").onclick = () => saveImage($("r-status"), $("r-shot"));
+  $("w4-img").onclick = () => saveImage($("w4-status"), $("w4-shot"));
+  // ================= STEP 4 =================
+  async function renderStep4() {
+    const me = selfCode();
+    const others = ALL.map((x) => x.code).filter((c) => c !== me);
+    // 自分を2行目の内側に置き、ほかの15タイプが順に灯る
+    const order = [...others.slice(0, 5), me, ...others.slice(5)];
+    $("w4-crowd").innerHTML = order.map((c, i) => c === me ? `<span class="c me">${icon(c)}<b>あなた</b></span>` : `<span class="c" style="--i:${(i * 7) % 15}">${icon(c)}</span>`).join("");
+    $("w4-code").textContent = encode(); $("w4-status").textContent = ""; $("w4-status").className = "status";
+    const cv = await drawImage(); $("w4-shot").src = cv.toDataURL("image/png");
+  }
+  $("r-next").onclick = () => { renderStep4(); show("s-ws"); };
+  $("w4-back").onclick = () => show("s-result");
+
+  refreshLast();
+}
+</script>
+</body>
+</html>

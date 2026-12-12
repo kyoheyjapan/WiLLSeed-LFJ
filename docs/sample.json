@@ -1,0 +1,51 @@
+{
+    "id": "1b42eeec0fb7b21716f7077095ec6ce3",
+    "device": "46b5e9a33fc3b8371297326334be5b26",
+    "version": 4,
+    "answeredAt": "2026-12-12T00:54:39.909Z",
+    "receivedAt": "2026-12-12T00:55:05Z",
+    "answers": {
+        "t1": "b",
+        "t2": "b",
+        "t3": "b",
+        "t4": "b",
+        "t5": "b",
+        "s1": "a",
+        "s2": "b",
+        "s3": "b",
+        "s4": "a",
+        "s5": "b",
+        "w1": "a",
+        "w2": "a",
+        "w3": "b",
+        "w4": "a",
+        "w5": "a",
+        "n1": "a",
+        "n2": "a",
+        "n3": "a",
+        "n4": "a",
+        "n5": "a"
+    },
+    "base": {
+        "t": 100,
+        "s": 60,
+        "w": 20,
+        "n": 0
+    },
+    "baseCode": "B2",
+    "selfAdjusted": {
+        "t": false,
+        "s": false,
+        "w": false,
+        "n": false
+    },
+    "selfCode": "B2",
+    "aspiration": {
+        "t": 100,
+        "s": 60,
+        "w": 20,
+        "n": 0
+    },
+    "aspirationCode": "B2",
+    "resultCode": "04PZ-5310"
+}
